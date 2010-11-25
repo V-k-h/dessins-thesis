@@ -1,0 +1,236 @@
+  
+In this chapter we give a complete proof of Belyi's Theorem.\\
+Here $char(C)=0$, $X$ is a curve over C and $t:X \ra \PP^1_C$ is a finite morphism of curves.\\ 
+\section{Definitions} 
+\begin{defn}
+ The {\em moduli field of $t$} is the field
+$M(X,t):= C^{U(X,t)}$ fixed by the subgroup $U(X,t)$ of $U(X)$
+consisting of all $\sigma \in \Aut(C)$ such that there exists an
+isomorphism $f_\sigma: X^\sigma \ra X$ of varieties over $C$ such
+that the following diagram commutes:
+\[ \xymatrix{
+X^\sigma \ar[d]^{t^\sigma} \ar[rr]^{f_\sigma} && X \ar[d]^{t} \\
+(\PP^1_C)^\sigma \ar[rr]^{\Proj(\sigma)} && \PP^1_C} \] here,
+$\Proj(\sigma)$ means the automorphism of the scheme $\PP^1_C =
+\Proj(C[T_0,T_1])$ induced by the extension of the automorphism
+$\sigma \in \Aut(C)$ to $C[T_0,T_1]$ (denoted $\sigma$ again).
+\end{defn}
+\begin{rmk}
+$M(X) \subseteq M(X,t)$.
+\end{rmk}
+\begin{thm}
+ The curve $X/C$ and the morphism $t$ are
+defined over a finite extension of $M(X,t)$. If $t$ is a Galois
+covering (i.e., if the corresponding extension of function fields
+is Galois), then $X/C$ and $t$ are defined over $M(X,t)$ itself.
+
+\end{thm}
+\begin{proof}
+Let$ Q\in\PP^1_C$, $Q \neq \infty$ be a $\QQ$-rational point ,$Q \notin crit(t)$.
+Let $P \in t^{-1}(Q)$.\\
+By Riemman-Roch Theorem for divisor $D:=(g_{X}+1)[P]$,~
+$\exists$ a meromorphic function $z\in K(X)\backslash C$ with P as only pole.\\
+Considering t as  meromorphic function we get field extension $K(X)/C(t,z)$ is subextension of both $K(X)/C(t)$ and $K(X)/C(z)$ whence it follows corresponding morphism of curves is both  unramified and totally ramified.\\
+ Thus $K(X)=C(t,z)$. \\
+Further let $z$ be chosen such that $m:= -{\rm ord}_P(z) \in\NN$ is minimal.\\
+Then \[V:= \{x \in K(X): {\rm ord}_P(x) \ge -m\} = C \oplus Cz;\]
+as any $x_1, x_2 \in V$ with ${\rm ord}_P(x_i) = -m$,
+$i=1,2$, there is a constant $\alpha \in C$ with $-{\rm ord}_P(x_1
+- \alpha x_2) < m$, and then $x_1 - \alpha x_2$ is a constant
+function, since $m$ was minimal. By the choice of $Q$, the
+meromorphic function $t-Q$ on $X$ is a local parameter on $X$ in
+$P$ .Moreover there is a unique function $z'
+\in V$ such that the leading coefficient (i.e., the coefficient of
+$(t-Q)^{-m}$) respectively the constant coefficient (i.e., the
+coefficient of $(t-Q)^0$) in the Laurent expansion of $z'$ with
+respect to the local parameter $t-Q$ is $1$ respectively $0$.We can 
+assume that $z =z'$. \\
+Claim:  the minimal polynomial of $z$ over $C(t)$ has
+coefficients in $k(t)$ where $k$ is a finite extension of $M(X,t)$
+(respectively $k = M(X,t)$, if $t$ is a Galois covering). Then,
+the field extension $K(X)/C(t)$ is defined over $k$. 
+By the 
+dictionary between curves and function fields, this means that
+theorem is proved. For the proof of the above claim, we
+denote by $U(X,t,P)$ the subgroup of $U(X,t)$ consisting of all
+$\sigma \in \Aut(C)$ such that there is an isomorphism $f_\sigma:
+X^\sigma \ra X$ of curves over $C$ such that the diagram
+\[\xymatrix{
+X^\sigma \ar[d]^{t^\sigma} \ar[rr]^{f_\sigma} && X \ar[d]^t \\
+(\PP^1_C)^\sigma \ar[rr]^{\Proj(\sigma)} && \PP^1_C}\] commutes
+and such that $f_\sigma(P^\sigma) = P$; here, $P^\sigma$ denotes
+the point on $X^\sigma/C$ corresponding to $P$. Clearly
+$f_\sigma$ is unique since $\Aut(t)$ acts freely on the fibre
+$t^{-1}(Q)$. Thus, mapping $\sigma$ to the automorphism of the
+function field $K(X)$ induced by $f_\sigma$ yields an action of
+$U(X,t,P)$ on $K(X)$ by $C$-semilinear field automorphisms which
+fix $t \in K(X)$. Being the stabilizer of $[P]$ under the
+ action $(\sigma, [P]) \mapsto
+[f_\sigma(P^\sigma)]$ of $U(X,t)$ on $t^{-1}(Q)/\Aut(t)$, the
+subgroup $U(X,t,P)$ has finite index in $U(X,t)$. If $t$ is a
+Galois covering we in fact have $U(X,t,P) = U(X,t)$ since then
+$t^{-1}(Q)/\Aut(t)$ has only one element. The meromorphic function
+$z \in K(X)$ and hence the minimal polynomial of $z$ over $C(t)$
+are invariant under the action of $U(X,t,P)$ defined above since
+the image of $z$ under $\sigma \in U(X,t,P)$ has the same three
+defining properties as $z$, as one easily checks. Now,2.2(4)
+implies the above claim and proof.
+\end{proof}.\\
+\begin{thm}
+Let $S$ be a finite set of (closed)
+points of the projective line $\PP^1_\CC$, and let $d\ge 1$ be a
+natural number. Then there are at most finitely many isomorphism
+classes of pairs $(X,t)$ where $X/\CC$ is a curve and $t:X \ra
+\PP^1_\CC$ is a finite morphism of varieties over $\CC$ of degree
+$d$ whose critical values lie in $S$.
+\end{thm}
+\begin{proof}
+From a finite morphism $t: X\ra \PP^1_\CC$
+we get  continuous map $t(\CC): X(\CC) \ra \PP^1(\CC)$ between the
+corresponding Riemann surfaces. Restricting $t(\CC)$ to the
+preimage of $\PP^1(\CC) \backslash S$, we
+get a map from the set of [(X,t)](isomorphic classes)to the set $\cM$ of homeomorphism classes of unramified topological coverings of $\PP^1(\CC)\backslash S$ of degree $d$.\\
+Claim :This map  is injective. \\
+ let $(X_1, t_1)$ and $(X_2,t_2)$ be two pairs as above and let $g: X_1(\CC) \backslash
+t_1^{-1}(S)\ra X_2(\CC) \backslash t_2^{-1}(S)$ be a homeomorphism
+with $t_2(\CC) \circ g = t_1(\CC)$ on $X_1(\CC) \backslash
+t_1^{-1}(S)$; then $g$ is biholomorphic, since
+$t_i(\CC)|_{X_i(\CC) \backslash t_i^{-1}(S)}$, $i=1,2$, are
+locally biholomorphic, the map $g$ can be
+extended to a biholomorphic map $h: X_1(\CC) \ra X_2(\CC)$ with
+$t_2(\CC) \circ h = t_1(\CC)$\\
+  By the GAGA principle, there
+is an isomorphism $f: X_1 \ra X_2$ of varieties over $\CC$ with
+$t_2 \circ f  = t_1$, i.e, the pairs $(X_1, t_1)$ and $(X_2, t_2)$
+are isomorphic. Thus, it suffices to show that the set $\cM$ is
+finite. Since any unramified topological covering of $\PP^1(\CC)
+\backslash S$ is a quotient of the universal covering $p$ by a
+subgroup of $\Aut(p) \cong \pi_1(\PP^1(\CC) \backslash S)$, we are
+reduced to show that there are at most finitely subgroups of index
+$d$ of the fundamental group $\pi_1(\PP^1(\CC) \backslash S)$.\\
+ But,$\pi_1(\PP^1(\CC) \backslash S
+\cong \langle \gamma_Q, Q\in S: \prod_{Q\in S} \gamma_Q =1
+\rangle$ is a free group of rank $|S| -1$ and since $S$ is finite the fundamental group is finitely generated and that a finitely generated group has only finitely
+many subgroups of a given finite index which proves the theorem .
+\end{proof}
+\begin{cor}
+Let $X/\CC$ be a curve, $t: X \ra
+\PP^1_\CC$ a finite morphism and $K$ a subfield of $\CC$ such that
+the critical values of $t$ are $K$-rational. Then the moduli field
+of $t$ is contained in a finite extension of $K$
+\end{cor}
+\begin{proof}
+Critical values
+of $t(\sigma): X^\sigma \,\, \stackrel{t^\sigma}{\longrightarrow}
+\,\, (\PP^1_\CC)^\sigma \,\,
+\stackrel{\Proj(\sigma)}{\longrightarrow}\, \, \PP^1_\CC$ lie in
+$S$, $\forall \sigma \in \Aut(\CC/K)$\\
+ and $deg(t(\sigma))=deg(t)$,So by Theorem above \\
+By above theorem Orbit of isomorphism
+class of the pair $(X,t)$ under the obvious action of
+$\Aut(\CC/K)$ is finite. Hence, the stabilizer is of finite index
+in $\Aut(\CC/K)$. Furthermore, it is obviously contained in
+$U(X,t)$. Now,by 2.2(1) and 2.2(4) imply that the moduli
+field $M(X,t) = \CC^{U(X,t)}$ is contained in a finite extension
+of $\CC^{\Aut(\CC/K)} = K$.
+\end{proof}
+\begin{lem}
+ Let $X/\CC$ be a curve defined over an
+algebraically closed subfield $N$ of $\CC$ and let $t: X \ra
+\PP^1_\CC$ be a finite morphism defined over $N$. Then the
+critical values of $t$ are $N$-rational.
+\end{lem}
+ \begin{proof} Let $t_N: X_N \ra \PP^1_N$ denote a model of $t$ over
+$N$, and let $\alpha: X \ra X_N$ and $\beta: \PP^1_\CC \ra
+\PP^1_N$ denote the canonical projections. Then we have:
+\begin{eqnarray*}
+\lefteqn{{\rm Crit}(t) = t({\rm supp}(\Omega^1_{X/\PP^1_\CC})) =
+t({\rm supp}(\alpha^*(\Omega^1_{X_N/\PP^1_N}))) } \\ && \subseteq
+t(\alpha^{-1}({\rm supp}(\Omega^1_{X_N/\PP^1_N}))) \subseteq
+\beta^{-1}(t_N({\rm supp}(\Omega^1_{X_N/\PP^1_N}))).
+\end{eqnarray*}
+This proves lemma since the projection $\beta$ maps each
+point of $\PP^1_\CC$ which is not $N$-rational to the generic
+point of $\PP^1_N$.
+\end{proof}
+\begin{lem}
+Let $S$ be a finite subset of $\bar{\QQ}$.
+Then there is a non-constant polynomial $p \in \QQ[z]$ such that
+$p(S)$ and the critical values of $p: \PP^1_\CC \ra \PP^1_\CC$ lie
+in $\QQ \cup \{\infty\}$.
+\end{lem}
+\begin{proof}
+With out loss generality $S$ is closed under conjugation. We shall use induction on the number $n$ of elements in $S$.\\
+ If  $n\le 1$, we may take $p=z$. So, let $n > 1$.\\
+ There is a polynomial $p_1 \in \QQ[z]$ of degree $n$ such that $p_1(S) =0$
+(namely the product of minimal polynomials of the elements in
+$S$).\\
+ Set $S_1:= p_1(\{r \in \bar{\QQ}: p'_1(r) = 0\})$. Then
+$S_1 \cup \{\infty\}$ is the set of critical values of $p_1$,
+$S_1$ has at most $n-1$ elements, and $S_1$ is closed under
+conjugation again.\\
+ By the induction hypothesis,$\exists$  
+polynomial $p_2 \in \QQ[z]$ such that $p_2(S_1)$ and the critical
+values of $p_2$ lie in $\QQ \cup \{\infty\}$. \\
+Now, $p:= p_2 \circ p_1$ does the job since ${\rm Crit}(p) = {\rm
+Crit}(p_2) \cup p_2({\rm Crit}(p_1))$.
+
+\end{proof}
+\begin{lem}
+ Let $T$ be a finite subset of $\QQ$. Then
+there is a non-constant morphism $q: \PP^1_\CC \ra \PP^1_\CC$ such
+that $q(T)$ and the critical values of $q$ lie in
+$\{0,1,\infty\}$.
+\end{lem}
+
+\begin{proof} We use induction on the number $r$ of elements in
+$T$. If $r \le 3$, there is  a fractional linear transformation
+$q$ with $q(T) \subseteq \{0, 1, \infty\}$. So, let $r > 3$. After
+composing with an appropriate fractional linear transformation, we
+may assume that $0, 1, \infty \in T$ and that there is a fourth
+point in $T$ which lies in the interval between $0$ and $1$, i.e.,
+which is of the form $\frac{m}{m+n}$ where $m,n \in \NN$. We now
+consider the polynomial $q_1(z) := \frac{(m+n)^{m+n}}{m^m n^n} z^m
+(1-z)^n \in \QQ[z]$. Then $q_1$ maps the set of four points $0,
+\frac{m}{m+n}, 1, \infty$ onto $\{0,1,\infty\}$ and the critical
+values of $q_1$ lie in $\{0,1, \infty\}$ since $q'_1(z)$ equals
+$z^{m-1} (1-z)^{n-1}((m+n)z-m)$ up to a constant. By the induction
+hypothesis, there is a morphism $q_2: \PP^1_\CC \ra \PP^1_\CC$
+such that $q_2(q_1(T))$ and the critical values of $q_2$ lie in
+$\{0,1,\infty\}$. Now the composition $q:= q_2 \circ q_1$ does the
+job.
+\end{proof}
+
+\begin{thm}
+( Belyi's Theorem)
+ A complex curve $X$ is
+defined over a number field, if and only if there exists a finite
+morphism $t: X\ra \PP^1_\CC$ of varieties over $\CC$ with at most
+$3$ critical values.
+\end{thm}
+\begin{proof}
+if direction : Assume that there is a morphism $t: X \ra
+\PP^1_\CC$ as above.
+Compose$t$ with an appropriate fractional linear transformation, we may assume that the critical
+values of $t$ lie in $S:=\{0, 1, \infty\}$.
+ Then the moduli field $M(X,t)$ is a number field by Corollary 3.1.1. Now, Theorem 3.1.1 shows that $X$ is defined over a  number field.
+
+Only-if-direction follows from the by lemma 3.1.1, 3.1.2 and 3.1.3 since the
+set ${\rm Crit}(g\circ f)$ of critical values of a composition $g
+\circ f$ of finite morphisms $g$, $f$ between curves is given by
+${\rm Crit}(g) \cup g({\rm Crit}(f))$.
+
+\end{proof}
+
+\begin{defn}
+A morphism $\beta:X\rightarrow\PP^1_\CC$ all of whose critical values lie in $\{0,1,\infty\}$ is called Belyi's morphism.$\beta$ is called preclean if all ramification over 1 are less than or equal to 2 and clean if they all are exactly equal to 2.\\
+\end{defn}
+
+\begin{cor}An algebraic curve is defined over $\CC$  $ \Leftrightarrow$ $\exists$ a clean Belyi's morphism  $\beta:X\rightarrow\PP^1_\CC$.
+\end{cor}
+\begin{proof}
+If  $\alpha:X\rightarrow\PP^1_\CC$ is a Belyi morphism then$ \beta =4\alpha(1-\alpha)$ is a clean Belyi's morphism and the rest follows from Belyi's theorem
+\end{proof}
+
+
+

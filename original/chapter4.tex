@@ -1,0 +1,256 @@
+
+We shall look at the action of Cartographic group on dessins and bring out Grothendieck correspondence between dessins and Belyi's pair $(X,\beta)$.
+
+
+\begin{defn} 
+Cartographic group $C_2$ is defined by the presentation,
+\bdm
+ C_2 =  <r_0,r_1,r_2|r_0^2 = r_1^2=r_2^2=(r_0r_2)^2=1>
+\edm  
+\end{defn}
+\section{Action of Cartographic group on simplicial complex}
+A connected (finite) cell complex $K$ gives a finite set
+$V=J_{0}(K)$(the vertices) and collections $E=J_{1}(K)$ (the edges)
+and $F=J_{2}(K)$ (the faces) of subsets of $J_{0}(K)$. The edges
+consist of 2-element subsets of $J_{0}(K)$ . The faces $F$ consist
+of n-element subsets, $n\geq 2$ of $J_{0}(K)$ of the form
+$\{v_{1},v_{2},\ldots,v_{n}\}$ with $e_{i}=\{v_{i},v_{i+1}\}$,
+$i=1,2,\ldots,n-1$,$e_{n}=\{v_{n},v_{1}\} \in E$. If n=3 for every
+face then all the three distinct 2-element subsets of a face must
+be edges of the complex: hence every face is a 2-simplex and we
+recover an abstract simplicial complex. The flag set
+$\mathcal{F}=\mathcal{F}(K)$ of $K$ consists of triples $(v,e,f)$
+with $v \in V,e \in E,f \in F$ such that $u=\{v\}\subset e \subset
+f$. \\ Let the $\pi_{q}:\mathcal{F}(K)\rightarrow J_{q}(K)$,q=0,1,2
+be the corresponding projections. We make the following regularity assumptions
+for a while
+\begin{enumerate}
+    \item  each edge e contains exactly 2 vertices, $v=v(e)$ and $v^{\sigma}=v^{\sigma}(e), \sigma^{2}=1$.
+    \item a given face f has each of its vertices v lying on exactly 2 of its edges,
+    $e=e(v \subset f)$ and $e^{\sigma}=e^{\sigma}(v \subset f),\sigma^{2}=1.$
+    \item each edge e lies on exactly 2 faces, $f=f(e)$ and $f^{\sigma}=f^{\sigma}(e),\sigma^{2}=1.$
+\end{enumerate}
+This enables us  to define the following operations on $\mathcal{F}$,
+\bdm
+\sigma_{0}:(v,e,f)=(v(e),e,f)\rightarrow (v^{\sigma},e,f)=(v^{\sigma}(e),e,f),
+\edm
+\bdm
+\sigma_{1}:(v,e,f)=(v,e(v\subset f),f)\rightarrow (v,e^{\sigma},f)=(v,e^{\sigma}(v\subset f),f),
+\edm
+\bdm
+\sigma_{2}:(v,e,f)=(v,e,f(e))\rightarrow (v,e,f^{\sigma})=(v,e,f^{\sigma}(e)).
+\edm
+
+Clearly,\\
+$\sigma_{0}\sigma_{2}:(v,e,f)=(v(e),e,f(e))\rightarrow (v^{\sigma},e,f^{\sigma})=(v^{\sigma}(e),e,f^{\sigma}(e))$,\\
+so that \\
+
+
+$\sigma_{0}^{2}=\sigma_{1}^{2}=\sigma_{2}^{2}=(\sigma_{0}\sigma_{2})^{2}=1.$\\
+
+We now notice that the connectedness of $K$ requires the action of the $\sigma_{i}$, i=0,1,2
+\\on $\mathcal {F}$ to be transitive. We denote by $\mathcal{C}_{2}^{K}$ the representation of $\mathcal{C}_{2}$
+defined by $r_{i}\rightarrow \sigma_{i}$, i=0,1,2. Moreover, for all $p,q \in \{0,1,2\}$ and all $L \in \mathcal{F}$ one has
+$\Pi_{q}(\sigma_{q}\circ L)=\Pi_{q}(L)$ if and only if $p \neq q$.\\
+Now, we assume the existence of an orientation on $\mathcal{F}$, that is a function \\
+$o:\mathcal{F}\rightarrow \{+1,-1\}$ satisfying for all $q \in \{0,1,2\},L \in \mathcal{F}$\\
+$o(\sigma_{q})\circ L=-o(L).$\\
+From above it follows , given $v \in V,e \in E,\{v\} \subset e$, the two faces $f$ with $e \subset f$
+may be distinguished by the orientation : one writes $f=f_{0}(v,e)$ if $(v,e,f)$ is positively oriented
+,and  $f=f_{1}(v,e)$ if $(v,e,f)$ is negatively oriented. Using the orientation in an analogus way , given
+$v \in V, f \in F$ with $v \subset f$ we define $e_{0}(v,f)$ and $e_{1}(v,f)$, given $e \subset f$ we define
+$v_{0}(e,f)$ and $v_{1}(e,f)$ . Therefore starting with a flag $L=(v,e,f)$ we have $v=v_{i}(e,f), e=e_{i}(v,f),f=f_{i}(e,v)$ where
+,depending on whether or not $L$ is positively or negatively oriented, i=0 or 1 respectively. Let $\sigma \in Perm\{0,1\} \simeq S_{2}$
+be the transposition $\sigma=(0,1).$\\
+We may now rewrite the operations $\sigma_{q},q=0,1,2$ a more elegant way follows:
+$\sigma_{0}:(v,e,f)=(v_{i}(e,f),e,f)\rightarrow (v^{1},e,f)=(v_{\sigma(i)}(e,f),e,f)$\\
+Where, as the orientation has been reversed, we have\\
+$v^{1}=v_{\sigma(i)}(e^{1}),f),~ f=f_{\sigma(i)}(v,e^{1})$,
+$\sigma_{2}(v,e,f)\rightarrow (v,e,f^{1})$
+ where, if $f=f_{i}(v,e)$, we have\\
+ $f^{1}=f_{\sigma(i)}(v,e),v=v_{\sigma(i)}(e,f^{1}),e=e_{\sigma(i)}(v,f^{1})$.\\
+Using this notation , it is easy to compute the effect of $\varrho_{0}=\sigma_{2}\sigma_{1}$,$\varrho_{1}=\sigma_{0}\sigma_{2}$,
+\\$\varrho_{2}=\sigma_{1}\sigma_{0}$ on $L=(v,e,f) \in \mathcal{F}$ , $v=v_{i}(e,f),e=e_{i}(v,f),f=f_{i}(v,e)$. \\where
+$i=0$ if $o(L)=1$ and i=1 if $o(L)=-1$.\\ Namely,\\
+\\$\varrho_{0}:(v,e,f) \rightarrow (v,e^{1},f^{1})$,\\$e^{1}=e_{\sigma(i)}(v,f)=e_{i}(v,f^{1})$,
+$f^{1}=f_{i}(v,e^{1}),v=v_{i}(e^{1},f^{1})$,\\
+\\$\varrho_{1}:(v,e,f) \rightarrow (v^{1},e,f^{1})$,\\$f^{1}=f_{\sigma(i)}(v,e)=f_{i}(v^{1},e)$,
+$v^{1}=v_{i}(e,f^{1}),e=e_{i}(v^{1},f^{1})$\\
+\\$\varrho_{2}:(v,e,f) \rightarrow (v^{1},e^{1},f)$,\\$v^{1}=v_{\sigma(i)}(e,f)=v_{i}(e^{1},f)$,
+$e^{1}=e_{i}(v^{1},f),f=f_{i}(v^{1},e^{1})$.\\
+
+If the valency of a vertex is the number of edges containing it , and the valency of a face
+is the number of it contains , it is clear by inspection of the above expressions , that if for
+$L=(v,e,f) \in \mathcal{F}$ we let $v_{0}(L)$ be the valency of $v$ and $v_{2}(L)$ be the valency of
+$f$ , we have
+\beqar
+         \varrho^{v_{0}(L)}(L)& =& L\\
+         \varrho^{1}(L)& = & L\\
+         \varrho_{2}^{v_{2}(L)}(L)& = & L
+\eeqar
+
+Notice that an edge always has "valency" 2.\\
+We denote by $\mathcal{C}_{2}^{+,K}$,the oriented cartographic group , that is the subgroup of index 2 of $\mathcal{C}_{2}^{K}$
+generated by the words in the $\sigma_{i}$,i=0,1,2 of even length .\\
+ Clearly the $\varrho_{i},i=0,1,2$ are generators of
+$\mathcal{C}_{2}^{+,K}$ and satisfy $\varrho_{2}\varrho_{1}\varrho_{0}=1.$\\
+We now construct an abstract simplicial complex $S=S(K)$ which may be thought of as a (barycentric) subdivision of K. We start with $J_{0}(K)$,
+then for every edge $e \in J_{1}(K)$ we add a vertex $v_{e}\notin J_{0}(K)$ and for every face $f \in J_{2}(K)$we add vertex $v_{f}\notin J_{0}(K)$ with $v_{f} \neq v_{e}$ for any $e \in J_{1}(K)$.
+We require $S$ to be the (finite, abstract) simplicial complex with vertices\\
+ $J_{0}(S)=\{v | v \in J_{0}(K)\} \cup \{v_{e} | e \in J_{1}(K)\} \cup \{v_{f} | f \in J_{2}(K)\}$\\
+, edges $J_{1}(S)$ the 2-element subsets of $J_{0}(K)$  of the form $\{v_{0},v_{e}\}$, $\{v_{e},v_{1}\}$, $\{v_{0},v_{f}\}$, $\{v_{f},v_{1}\}$, $\{v_{e},v_{f}\}$,
+where $e=\{v_{0},v_{1}\} \in J_{1}(K),e \subset f , f \in J_{2}(K)$ and\\
+ faces $J_{2}(S)$  the 3-element subsets of $J_{0}(S)$ of the form $\{v_{0},v_{e},v_{f}\},\{v_{1},v_{e},v_{f}\}$,\\
+where $e=\{v_{0},v_{1}\} \in J_{1}(K), e \subset f , f \in J_{2}(K)$.\\
+ In a geometric realisation of $K$, the barycentric subdivision
+$S=S(K)=K'$ is the simplicial complex whose 2-simplexes have vertices the barycentres of $J_{0}(K)$,$J_{1}(K)$ and $J_{2}(K)$.\\
+ We then have the action of the cartographic group on $\mathcal{F(S)}$ as $\mathcal{C_{2}^{S}}$ and for $L \in \mathcal{F}(S)$
+the generators $\varrho_{0}',\varrho_{1}',\varrho_{2}'$ of $\mathcal{C}_{2}^{+,S}$ clearly satisfy the relations,
+
+\beqar
+(\varrho_{0}')^{v_{0}(L)}(L)& =& L\\ 
+(\varrho_{1}')^{2}(L) & = & L,\\ 
+(\varrho_{2}')^{3}(L) & =& L
+\eeqar
+
+Above, we have written the set $J_{0}(S)$ as a union of three families: a vertex is one of type
+$v \in J_{0}(K)$ , type $v_{e}, e \in J_{1}(K)$ or type $v_{f}, f \in J_{2}(K)$. By identifying the elements of $J_{0}(S)$ of each type we
+obtain a simplex $T$ with for each $L \in \mathcal{F}(T)$, $v_{0}(L)=2,v_{2}(L)=3$.\\
+ Indeed $\mathcal{C}_{2}^{+,T}=S_{3}=<t_{0},t_{1},t_{2}| t_{0}^{2}=t_{1}^{2}=t_{2}^{3}=t_{2}t_{1}t_{0}=1>$,
+the symmetric group on three elements .\\
+ Hence mapping $\mathcal{C}_{2}^{+,S}$ to $\mathcal{C}_{2}^{+,T}$ by the induced action, we have a surjection with kernel $\Gamma$, say:\\
+
+
+ $1\longrightarrow \Gamma \longrightarrow \mathcal{C}_{2}^{+,S} \longrightarrow S_{3} \longrightarrow 1$.\\
+ As $t_{0}^{2}=t_{1}^{2}=1$ we have both $\tilde{\varrho_{0}}=(\varrho_{0}'^{2})$ and $\tilde{\varrho_{1}}=\varrho_{1}'\varrho_{0}'^{2}\varrho_{1}' \in \Gamma.$\\
+ Moreover, a direct computation using $(\varrho_{1}'\varrho_{0}')^{3}=1$ shows $\tilde{\varrho_{0}}$ and $\tilde{\varrho_{1}}$ to be invariant under conjugation by the
+ elements of $\mathcal{C}_{2}^{+,S}$. Now the quotient $(\mathcal{C}_{2}^{+,S} / \Gamma)=S_{3}$ has 6 elements,but
+ then a direct computation shows that the quotient $\mathcal{C}_{2}^{+,S} / \langle\tilde{\varrho_{0}},\tilde{\varrho_{1}}\rangle$
+ does also, so that $\Gamma= \langle\tilde{\varrho_{0}},\tilde{\varrho_{1}}\rangle$. To every flag $L=(v,e,f) \in \mathcal{F}(K)$ is associated a
+ unique flag $L'=(v',e',f') \in \mathcal{F}(S)$ with $v'=v,e'=\{v,v_{e}\}$ and $f'=\{v,v_{e},v_{f}\}$.
+ It is easy to see that the flag $\varrho_{0}(L)$ is then associated to $\varrho_{0}(L')$ and the flag
+ $\varrho_{1}(L)$ to $\varrho_{1}(L')$ . As $\varrho_{0}$ and $\varrho_{1}$ generate $\mathcal{C}_{2}^{+,K}$ , these remarks
+ show that there is a surjection of $\gamma$ on $\mathcal{C}_{2}^{+,K}$. Notice that if $L'=(v',e',f')$ with $v \in J_{0}(K)$ then $\nu_{0}(\varrho_{1}'(L'))=4$ so that indeed
+ $(\tilde{\varrho_{1}})^{2}(L')=L'$.(Note $\Gamma$ is neednot be isomorphic to $\mathcal{C}_{2}^{+,K}$ in general).\\
+
+ Consider a cell complex $K$ and the set of edges $J_{1}'(K)$ of $S=S(K)$ of the form $\{v_{0},v_{e}\},\{v_{e},v_{1}\}$, where
+ $e=\{v_{0},v_{1}\} \in J_{1}(K)$. Then $J_{1}'(K)$ has $2A$ elements,where $A$ is the cardinality of $J_{1}(K)$ . Let $V_{\nu_{0}}$
+ be the number of vertices of valency $\nu_{0}$ and $F_{\nu_{2}}$.Then
+\bdm
+ 2A = \Sigma_{\nu_{0}}\nu_{0}V_{\nu_{0}}= \Sigma_{\nu_{2}}\nu_{2} F_{\nu_{2}}
+\edm 
+\bdm
+V  =  \Sigma_{\nu_{0}}V_{\nu_{0}}F  = 
+ \Sigma_{\nu_{2}}F_{\nu_{2}}
+\edm
+so that the number of odd valency vertices and faces is even. We remark with $[Sh V_{0}]$ \\
+that the positively oriented flags (written $"flags^{+}"$, singular $"flag^{+}"$)of $K$ are in 1 to 1 correspondence
+with the oriented edges of $K$ . An edge may be oriented in two ways . Hence the $flags^{+}$ are in 1 to 1 correspondence with $J_{1}'(K)$ .\\
+ The total number of $flags^{+}$ is therefore $2A$ and one may view the group $\mathcal{C}_{2}^{+,K}$ as \\
+ a subgroup $\mathcal{G}=\mathcal{G}(\mathcal{K})$ of the symmetric group $S_{2A}$ of order $2A$ .\\
+ We let $H$ be the group of symmetries of $K$ given by the centraliser of $\mathcal{G}$ in $S_{2A}$ , that is the set of permutations
+ of the $2A flags^{+}$ commuting with the action of $\mathcal{G}$. Denote by $p,q,r$ the respective orders of the $\varrho_{i},i=0,1,2.$\\
+ Then $q=2$ and $p,r$ are respectively the smallest common multiples of the valencies of the vertices and the faces. Following \cite{ShV} we say that $K$
+ is balanced if all the valencies of its vertices are equal,and hence equal to $p$ and if all the valencies of its faces are also equal, to $r$ . Let $B$ the
+ stabilizer in $\mathcal{G}$ of any $flag^{+}$ (the action of  $\mathcal{G}$ on the $flags^{+}$ is transitive)\\
+ We say that $K$ is regular if $B$ is trivial.
+\section{Action of  $C_{2}^{+}$ on dessins}
+We can translate this model of action of oriented cartographic group on simplicial complex $K$ to action on dessins by replacing $v_0 ,v_e ,v_f $ by  $\bullet$,~~$\star$,~~$\circ$ respectively.\\
+
+We have following results .
+
+\begin{lem}
+Let $D$ be a pre-clean dessin and $F \in F^{+}(D)$ a fixed flag.\\ Let $B_{F,D}$ be the set of elements
+of $C_{2}^{+}$ fixing $F$.  Then $B_{F,D}$ is a subgroup of finite index in $C_{2}^{+}$ and the stabilizing subgroup $B_{F',D}$
+for any other flag $F' \in F^{+}(D)$ is conjugate to $B_{F,D}$ in $C_{2}^{+}$. Moreover $B_{F,D}$ depends only on the abstract dessin $D$.
+\end{lem}
+\begin{proof}
+The orbit of $F$ under $C_{2}^{+}$ is finite since $F(D)$ is finite.\\
+Thus $B_{F,D}$ is of finite index. Let $F' \in F^{+}(D)$ be
+different from $F$.\\
+ Then by applying the different transformations in $C_{2}^{+}$ one can construct an element
+$\sigma \in C_{2}$ such that $\sigma(F)=F'$, so it is clear that $B_{F',D}= \sigma^{-1}B_{F,D^{\sigma}}$.
+\end{proof}
+\begin{thm}
+There is a bijection between the isomorphism classes of clean dessins and the conjugacy classes of subgroups
+of $C_{2}^{+}$ of finite index.
+\end{thm}
+\begin{proof}
+By above we can associate to an abstract dessin a conjugacy class of subgroups of finite index of $C_{2}^{+}$ . 
+ Let $B$ be a subgroup of $C_{2}^{+}$ of finite index and show how to entirely reconstruct a unique dessin  from it.
+It will be a direct consequence of that argument that the two directions correspond and that changing the subgroup to a conjugate subgroup
+is the only way to obtain an isomorphic dessin .\\
+
+Let $B$ be considered as a subgroup of finite index of $C_{2}$. Let $H=C_{2}/B$ denote the coset space. We
+will construct a dessin $D$ whose flag set $\mathcal{F}(D)$ will be bijective to $H$ ( so $\mathcal{F^{+}}(D)$ will be bijective to $H=C_{2}^{+}/B$),
+ and such that the action of $C_{2}$ on $\mathcal{F}(D)$ is given by the action of $C_{2}$ on $H$ by left multiplication. The
+ elements $\sigma_{0},\sigma_{1}$ and $\sigma_{2}$ $\in C_{2}$ all act on $H$, dividing its elements into orbits. From the action of these
+ elements , it is clear that two cosets , i.e. two flags will be in the same $\sigma_{0}$-orbit if their $\circ-\star$ segment is the same, and They will be in the same $\sigma_{1}$-orbit if their $\circ-\bullet$ segment is the same.
+ They will be in the same $\sigma_{2}$-orbit if their $\bullet-\star$ segment is the same. Note that each
+ $\sigma_{i}$-orbit contains atmost two elements. We can begin to reconstitute the dessin by noting the number of each of the three types of edge, as the orders of the quotient spaces $\langle \sigma_{i}\rangle/H$.\\
+
+Now let us consider the actions of $\sigma_{1}$ and $\sigma_{2}$ on the quotient space $\langle \sigma_{0}\rangle/H$. \\
+Identifying each element of $\langle \sigma_{i}\rangle/H$ with a $\circ-\star$ edge, the $\sigma_{0}$-orbits which are in the same orbit
+under the action of $\sigma_{1}$ should be those having the same $\circ$ point and those identified under $\sigma_{2}$ have the same $\star$ point.
+When $\sigma_{0}$ and $\sigma_{2}$ act on $\langle \sigma_{1}\rangle/H$, considered as the set of $\circ-\bullet$ edges, they should identify edges having the
+same $\circ$ and $\star$  points respectively, and when $\sigma_{0}$ and $\sigma_{1}$ act on $\langle \sigma_{2}\rangle/H$, considered as the set of $\star-\bullet$ edges , they should identify sides having the
+same  $\star$  and $\bullet$ points respectively. We use this information in two steps. The first is to give the order of the sets of vertices, edges and open cells of $D$ respectivelyby the orders of the double orbit sets
+$\langle \sigma_{1},\sigma_{2}\rangle/H$,$\langle \sigma_{0},\sigma_{2}\rangle/H$, and $\langle \sigma_{0},\sigma_{1}\rangle/H$.The second step is the information on how to glue
+these components together. Take a point and an edge given by an element $x$ of $\langle \sigma_{1},\sigma_{2}\rangle/H$ and an element $y$ of $\langle \sigma_{0},\sigma_{2}\rangle/H$ respectively.
+The element $x$ can be considered as a $\sigma_{1}$-orbit of $\sigma_{2}$-orbits and the element $y$ as a $\sigma_{0}$-orbit of $\sigma_{2}$-orbits. They can be glued together if and only if there is some $\sigma_{2}$-orbit occuring in both
+$x$ and $y$ . The same thing works to glue together edges and cells,vertices and cells. The whole situation is summarized by the similarity of the following two diagrams, where
+$\mathcal{F_{\circ\star}}\mathcal{F_{\circ\bullet}}\mathcal{F_{\bullet\star}}$. Denote the sets of $\circ-\star$,$\circ-\star$ and $\bullet-\star$ edges respectively, while $\mathcal{F_{\bullet}},\mathcal{F_{\star}},\mathcal{F_{\circ}}$
+denote the sets of vertices, edges and open cells :\\
+$$
+\xymatrix {
+& \mathcal{F}(D)\ar[ld] \ar[d] \ar[rd]& \\
+\mathcal{F}_{\circ\star} \ar[d] \ar[rd] & \mathcal{F}_{\circ\bullet} \ar[ld] \ar[rd]
+& \mathcal{F}_{\bullet\star} \ar[ld] \ar[d] \\
+\mathcal{F}_\bullet \ar[rd] & \mathcal{F}_\star \ar[d] & \mathcal{F}_\circ \ar[ld]\\
+& \cdot & \\
+}
+$$
+
+$$
+\xymatrix {
+& H \ar[ld] \ar[d] \ar[rd]& \\
+\langle\sigma_0\rangle~\backslash~ H \ar[d] \ar[rd] & 
+\langle\sigma_1\rangle ~\backslash~H \ar[ld] \ar[rd]
+&  \langle \sigma_2\rangle~\backslash~H \ar[ld] \ar[d] \\
+\langle \sigma_0,\sigma_1 \rangle ~\backslash~H  \ar[rd] & 
+\langle\sigma_0,\sigma_2\rangle~\backslash~H \ar[d] & 
+\langle\sigma_1,\sigma_2\rangle~\backslash~H \ar[ld]\\
+& 1 & \\
+}
+$$
+To conclude , we note that changing $B$ to $\sigma^{-1}B\sigma$ for any $\sigma \in C_{2}^{+}$ does not change any of the above objects
+considered as sets together with the action of the elements of $C_{2}$ , because the action of $C_{2}$ on $C_{2}/\sigma^{-1}B\sigma$
+is the same as on $C_{2}/B$ . So the dessin is independent of the choice of representative of the conjugacy class of B. Moreover, if we construct dessin as above
+from a subgroup $B \subset C_{2}^{+}$ and then consider the subgroup fixing some given flag of the dessin, we find exactly a subgroup conjugate to $B$. For the set
+$H=C_{2}/B$ is the flag set of the dessin and thus $B$ fixes one flag (the one corresponding to the coset $B$) , and we saw in lemma $0.5$ that all subgroups fixing the different flags of a dessin are conjugate.
+
+
+
+\end{proof}
+\section{Grothendieck Correspondence}
+\begin{thm}There is a bijection between the set of abstract clean dessins and the set of isomorphic classes of clean Belyi's pair.
+\end{thm}
+\begin{proof}
+Let $\phi:C_{2}^{+}\rightarrow \pi_{1}^{'}$, be defined by
+\bdm 
+\phi(\rho_i)= \left\{ \begin{array}{rcl}
+                          l_{i}      &\textrm{for $i=0,1$} \\
+                          l_{\infty} &\textrm{for $ i=2$ }
+                          
+                           \end{array} \right.
+\edm 
+Then Theorem follows from theorem 5.5.1 and 2.3 (2).
+
+\end {proof}
+\subsection{Description of above correspondence  via topological construction}
+ Given a clean Belyi's pair, let$ X_2$ be topological model of$ X,~ X_0 =\beta^{-1}(0)$ and $X_1=\beta^{-1}[0,1]$, where $[0,1]$ is a line segment on $\PP(\CC)$,here $\beta^{-1}(\infty)$ gives a point in each open cell of the dessin.\\
+Asking for Belyi's function to be clean, is same as asking vertex at each end of the edge.
+We may interpret the association for a curve to a dessin with the marking directly to topological surface as follows.\\
+The flags,considered as the triangle with vertices $\bullet,\star$ and $\circ$, pave the topological surface$X_2$ with lozenges made of the pairs of the adjacent flags, one postively and one negatively oriented,where common side is of the $\circ-\bullet$. Joining the two $\star$ vertices and side of lozenge gives some thing isomorphic to sphere.\\
+Identifying all these lozenges with $\PP(\CC)$ by identifying  $\bullet,\star$ and $\circ$ with $0,1$ and $\infty$ respectively; gives a morphism $\beta:X_{2}\rightarrow \PP(\CC)$ ramified at $0,1$ and $\infty$, with ramification orders corresponding to the dessin.
+And we impose Riemann surface on $X_2$ by asking $\beta$ to be a rational function.Thus is the correspondence.  

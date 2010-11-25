@@ -1,0 +1,172 @@
+
+
+In this chapter, given a Belyi's function, we shall give a method to reconstruct dessin and vice versa.
+\section{Reconstruction of dessins from Belyi's function}
+
+
+To reconstruct dessins $D$ associated to a rational class function 
+$\beta : X \rightarrow P^1(\mathbb{C})$, we will calculate $\beta^{-1} [0,~1]$.
+We shall use Picard's method to construct  $\sigma_0 ,~ \sigma_1$.
+
+Let $\beta : P^1(\CC) \rightarrow  P^1(\CC)$ be a rational clean 
+Belyi's function of degree $2d$. Let $ A_i= \beta^{-1} \{i\},~ i \in \{0, 1, 
+\infty\}$. Consider the set $\{U_\alpha~ |~ \alpha \in A_0 \cup A_1 \cup 
+A_\infty \},$ where $U_\alpha$ is a neighbourhood of $\alpha$.
+
+Set 
+\bdm
+V_i =  \bigcup_{ \alpha \in A_i} \beta (U_\alpha) \mbox { for } i \in \{0, 1, 
+\infty\}.
+\edm
+Then $V_0,~ V_1, ~ V_\infty$ are neighbourhoods of $0,~ 1,~ \infty$ 
+respectively. Choose open sets small enough such that,
+\bdm 
+d(V_i,V_j) > 0,~ i \neq j,~ i, j \in \{0,1, \infty\}
+\edm
+wher $d$ is the usual distance in $P^1(\mathbb{C})$.
+
+Let $X = P^1(\mathbb{C}) \backslash \bigcup_{\alpha \in A_0 \cup A_1 \cup A_\infty}
+U_ \alpha$ and $Y = P^1(\mathbb{C}) \backslash (V_0 \cup V_1 \cup V_\infty) $.
+Since $V_\infty$ is a neighbourhood of $\infty,~Y$ is compact we can choose
+$x_0 \in Y$ as base point in $Y$. Let $\{x_1, \dots x_{2d}\} = \beta^{-1}(x_0)$
+. 
+
+Choose a loop $\gamma_0, \gamma_1$ starting from $x_0$ and going once clockwise
+around $0, 1$ respectively such that $\gamma_0 , \gamma_1 \in Y$. 
+$\beta^{-1} (\gamma_0)$ is given by $2d$ non-intersecting paths 
+$g_1, \dots g_{2d} \subset X$, where $g_i$ starts at the point $x_i$ and
+ends at point $x_j$ such that $x_j \in \beta^{-1}(x_0)$.
+
+No $g_i$ can end at the same $x_j$ since $g_i$'s are non-intersecting.
+$~ \imp ~$ this path induces a permutation in $S_{2d}$ sending each 
+$i \ [1, \dots, 2d]$ to $j \in [1, \dots, 2d]$. Let us denote this 
+permutation by $\sigma_0$.
+
+Similarly, the same procedure applied to $\gamma_1$ gives a permutation 
+$\sigma_1 \in S_{2d}$, which is the product of $d$ disjoint transpositions
+since $\beta$ is clean.
+
+Thus if we explicitly determine the complete pre-image of the paths $\gamma_0$
+and $\gamma_1$ we immediately obtain the permutations $\sigma_0$ and 
+$\sigma_1$. Given such an $X$ or $2d$ and two permutations $\sigma_0$ and 
+$\sigma_1$ in $S_{2d}$ with subgroup $ < \sigma_0
+~,\sigma_1>$ we draw preclean dessin associated to $X$.
+We begin with setting $\sigma_\infty =(\sigma_0 \sigma_1)^{-1}$. Now genus $g_{X}$ can be calculated by decomposing $\sigma_i$ into disjoint cycle by Riemann-Hurtwitz formula :\\
+ \bdm    2g_{X}-2=d-n_{0}-n_{1}-n_{\infty}
+\edm
+
+ Now write  $\sigma_{\infty}$ as a product of $l$ disjoint cycles
+ $s_{1}, \ldots,s_{l}$. For $1 \leq j \leq l$, draw a $k_{j}$-gon. Orient the edges of every $k_{j}$-gon by going around it in a
+counterclockwise direction. Going around the edges of each $k_{j}$-gon in order (starting from any edge),label them with transpositions $(i_{1,j},~\sigma_{1}(i_{1,j})),~\ldots,(i_{k_{j},j},~\sigma_{1}(i_{k_{j},j}))$
+Each such transposition is one which actually occurs in the disjoint cycle decomposition of $\sigma_{1}$.\\
+Glue together the $l$ polygons as follows: identify sides labelled by the same transposition, in the same direction.
+Clearly every edge is identified with exactly one other, so the result is a compact topological surface $Y$ with no boundary, and a natural dessin
+drawn on it by the identified edges of the polygons. There is a natural morphism $\beta$ from this surface to $\mathbb{P}^{1}(\mathbb{C})$
+which is the one described at the end of chapter 3, marking the dessin and identifying lozenges with $\mathbb{P}^{1}(\mathbb{C})$. By construction
+, the covering $\beta: Y \rightarrow \mathbb{P}^{1}(\mathbb{C})$ has the same ramification properties as $X$ , and is therefore
+isomorphic to $X$.
+
+
+
+\section{The Belyi's function associated to a  genus 0 dessin}
+Here given a Dessin of genus 0, we shall give an algorithm to calculate Belyi's function.In general to calculate Belyi's function is difficult and tools like Grobner basis algorithm are used.Ones interested in examples can refer to the article {\em Dessins d'enfant on the Riemann sphere} in  \cite{ Schneps} \\ 
+Notation :for $P(z)=\prod_{i=1}(z-a_i)^{n_i}$ ,$\tilde{P(z)}$=$\prod_{i=1}(z-a_i)^{n_{i}-1}$\\
+\begin{lem} Let$ A(z)$, $B(z)$ and $C(z) \in$ $\mathbb{C}[z]$ be polynomials. Suppose that $B(z)$has distinct roots,that$ A(z)-B(z)=B(z)^2$ and that $AC^{'} - CA^{'}=\tilde{A}\tilde{C}B$, then \bdm \beta(z)=\frac{A(z)}{C(z)} \edm  is a clean Belyi's function
+\end{lem}
+ \begin{proof}
+ Se t$ \beta=A/C $ \\
+Then $\beta'$ =~$ (AC^{'} - CA^{'})/C^2$=$\tilde{A}\tilde{C}B/C^2$\\
+
+$\therefore$ roots of $ \beta^{'}$ are roots (multiple) of A and C and the (simple) roots of B. Thus
+
+\bdm
+  \beta(\xi) = \left\{ \begin{array}{rcl}
+                          0       &  \textrm{for $\xi$ root of A} \\
+                          1       &  \textrm{for $\xi$ root  of  B}\\
+                          \infty  &  \textrm{for $\xi$ root of C}
+                           \end{array} \right.
+\edm
+                       
+This implies $\beta$ is a Belyi's function.\\
+$\because$ B has distinct roots, ramification indices over 1 is exactly 2 which proves that it is also clean.\\
+\end{proof}
+\section{The Algorithm}
+Given a dessin $D$ with genus $0$ .Let $ n=n_{D}$ and $m= m_{D}$ the maximal valency of any vertex and any open cell of $D$.\\
+Let $V=\{u_1 ,u_2 ,..., u_n\}$ be vertex valency list for $ 1\leq i \leq n.$ where $u_i $is number of vertex having valency $i$\\
+similarly $C=\{v_1 ,...,v_m\}$ be the open cell valency list for $1 \leq j \leq m.$ where $v_j$ is the number of open cells having valency $j$.\\
+By Euler's formula ;\\
+$2e = \sum_i u_i +\sum_j v_j -2$\\ 
+For $ 1\leqslant i \leqslant n.$ \\
+Set \\
+$\tilde{P}_{i}(z)=z^{u_i}+C_{i,u_{i-1}}z^{u_{i-1}}+...+C_{i,0}$
+
+For $ 1\leq j \leq  m$.\\
+Set\\
+
+$\tilde{Q}_{j}(z)=z^{u_j}+D_{i,u_{j-1}}z^{u_{j-1}}+...+D_{j,0}$\\
+
+where $C_{i,k}$and $D_{j,k}$ are indeterminates.
+$\tilde{R}_{V,C}:=\{\tilde{P},\tilde{Q}\}$ be system of polynomials.\\
+note this system depends only on  the valency lists of dessin and not on dessin
+,which determine a finite number of dessins,all having edges where $2e=\sum_{i}u_i+\sum{j}v_j-2$\\
+Our aim to show existence of algebraic numbers $c_{i,k}$ and $d_{j,k}$ such that when $C_{i,k}$ and the $D_{i,k}$are replaced by this values respectively the rational function\\
+\bdm
+ \beta(z)=\frac{\prod_{i=1}^{n}\tilde{P}(z)^i}{\prod_{j=1}^{m}\tilde{Q}(z)^j}
+\edm
+\\
+becomes a Belyi's function defined over $\bar{\mathbb{Q}}$ such that $D=\beta^{-1}([0,1])$\\
+Before proceeding further,we remark the Belyi's function so obtained is unique only up to $SL_{2}(\CC)$ (since we are dealing with genus zero dessins, which are defined on $P^{1}(\CC)$ on which $SL_{2}(\CC)$acts triply transitivly).\\
+So in order to fix a unique choice,we give a new system of polynomial $R_{V,C}$ from $\tilde{R}_{V,C}$ by ``specialisation'' as from following definition.
+                                                  
+\begin{defn}The System $R_{V,C}$of polynomial associated to the valency lists $V$ and $C$ is obtained from $\tilde{R}_{V,C}$ in three steps as follows :
+
+\begin{enumerate}
+\item If the dessin $D$ has only vertex of valency of say $i_0$, then $i_{0}>1$ by assumption that D has a vertex at every edge .\\
+Set $P_{i_0}(z)=\tilde{P}_{i_0}-C_{i_{0},1}z-C_{i_{0},0}+z$\\
+If D has more than one vertex choose $i_{0}\in \{1,...,n\}$ or a $ j_{0}\in \{1,...,m\}$such that$ u_{i_0}$ or $v_{j_0}$ is minimal in the set $\{u_{i}|1\leq i \leq n ,u_{i}\neq 0\} \cup \{v_{j}|1\leq j \leq m ,v_{j} \neq 0\}$\\
+If $i_0$ is chosen set\\
+$P_{i_0}(z)=\gamma(z^{u_{i_0}-1}+C_{i_{0},u_{i_{0}-2}}z^{u_{i_0}-2}+...+C_{i_{0},1}z+C_{i_{0},0})$ \\
+and if $j_0$ is chosen set \\
+$Q_{j_0}(z)=\gamma(z^{v_{j_0}-1}+D_{j_{0},v_{j_{0}-2}}z^{v_{j_0}-2}+...+D_{j_{0},1}z+D_{i_{0},0}) $.\\  
+\item If D has only one vertex,say of valency $i_0$, then $D$ possesses at least 2 open cells of valency 1, since such a dessin must consist of closed loops.\\
+Set $Q_{1}(z)=\tilde(Q)_{1}(z)-D_{1,1}z-D_{1,0}+z.$\\
+Now consider the case that where $D$ has more than 1 vertex. If there exists any $i_{1} \in\{1,...,n\}$ such that $u_{i_1}$ and if an$ i_{0}$was chosen in (1),then $i_{1}\neq i_{0}$ (resp. if there exists $j_{1} \in {1,...,m}$ such that $v_{j_1}$ in (1),then $j_{1}\neq j_{0})$ then set
+$P_{i_1}(z)=\tilde{P}_{i_1}-C_{i_{1},1}z-C_{i_{1},0}+z$\\
+(resp.$Q_{j_1}(z)=\tilde{Q}_{j_1}-D_{j_{1},1}z-C_{j_{1},0}+z$)\\
+If all non-zero $u_i$ and $v_j$ apart from the $i_0$ or $j_0$ chosen in (i) are equal to 1,then can always choose a couple of one three forms namely $(i_1 , i_2)$, $(i_1,j_1)$ or $(j_1,j_2)$ in such a way that if an $i_0$ was chosen in (1) then $i_1$ $i_2$ $\neq$  $i_0$, and if an $j_{0}$was chosen then $j_1 , j_2 \neq j_0$ 
+If couple chosen is of type\\
+\begin{enumerate}
+\item$(i_1 ,i_2)$ set $P_{i_1}(z)=\tilde{P}_{i_1}(z)-C_{i_{1},0}$ and\\
+  $P_{i_2}(z)=\tilde{P}_{i_2}(z)-C_{i_{2},0}+1$
+\item$(i_1 ,j_1)$ set $P_{i_1}(z)=\tilde{P}_{i_1}-C_{i_{1},0}$ and\\
+  $Q_{j_1}(z)=\tilde{Q}_{j_1}(z)-D_{j_{1},0}+1$
+\item$(j_1 ,j_2)$ set $Q_{j_1}(z)=\tilde{Q}_{j_1}(z)-D_{j_{1},0}$ and\\
+ $Q_{j_2}(z)=\tilde{Q}_{j_2}(z)-D_{j_{2},0}+1$
+\end{enumerate}
+\item For all $i \in\{1,...,n\}$ and $j \in\{1,...,m\}$ which where not chosen as $i_{p},j_{p}$  for $p \in {0,1,2}$ as in (1)or(2),set \\
+$P_{i}=\tilde{P}_{i}$ \\
+and $Q_{j}=\tilde{Q}_{j}$\\
+\end{enumerate}
+
+Let system of polynomial $R_{V,C}$ be given by the set $\{P_i ,Q_j |1\leq i \leq n, 1\leq j \leq m\}$
+\end {defn}
+The following theorem finishes the Algorithm and proves its validity also \\
+
+\begin{thm}Let  D of genus 0 with e edges and vertex at each end of the edge.Let V and C be valency list, $R_{V,C}=\{P_i ,Q_j\}$be associated polynomial and $A(z)$and $C(z)$ be as defined in this section.\\
+Set$ B(z)=z^{e}+B_{e-1}z^{e-1}+...+B_{1}+B_0$where $B_{0},..,B_{e-1}$ are indeterminates.Let $S_{V,C}$ be system of polynomial equations given by comparing the coefficients on both sides of the equation\\
+$ A(z)-C(z)= \pm B(z)^2$ where the sign is positive or negative according to A or C has higher degree (by construction of $R_{V,C}$ there degrees are different ).We have following :\\
+(i)For each solution s of $S_{V,C}$ let $\beta_{s}(z)$ be the rational function obtained from $A(z)/B(z)$ by substituting values of the solution of indeterminates .Then $\beta_{s}(z)$ is a rational belyi's function.\\
+ (ii)The Dessin correponding to the function $\beta_{s}(z)$ are exactly the set of those having valency list $V$ and $C$.In particular ,there exist atleast one solution s of$ S_{V,C}$ such that$ D =\beta_{s}^{-1}([0,1])$\\
+(iii)The System$ S_{V,C}$ admits only a finite number of solutions s. In particular they are all defined over $\bar \mathbb{Q}$ and hence same is true for $\beta_{s}(z)$.
+\end{thm}
+
+\begin{proof}
+(i)This follows directly from first lemma of this section.\\
+
+(ii)Follows from definition of valency and the fact that valency of each vertex (resp.open cell) od $D$ is equal to the order of the corresponding zero (resp. pole)of $\beta$.
+
+(iii)Suppose $S_{V,C}$ admits an infinite number of solutions $s$.In particular $\exists$ a Dessin $ D'$ having same valency lists $V$ and $C$ as $D$, such that an infinite solution give rise to Belyi's functions $\beta_{s}(z)$ corresponding to $D'$. The vertex of $D^{'}$is of valency $i_{0}$ or an open cell of valency $j_{0}$ must be $\infty$, and a vertex of valency $i_1$ or $j_1$ must be 
+$0$ by definition of $R_{V,C}$ and the condition $C_{i_{1},1}=1$ means that the product of vertices of valency $i_1$ is 1. There are finitely many ways of realizing the dessin $D'$ as preimage of rational function under these condition, for it it is given by infinite number of Belyi's function $\beta_s(z)$, which contradicts the Grothendieck correspondence. Hence such solutions are finite.
+
+\end{proof}
+

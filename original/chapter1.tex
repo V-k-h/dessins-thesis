@@ -1,0 +1,110 @@
+%\section{Preliminaries}
+We give some definitions and results required for the thesis in this chapter.\\
+We assume C is algebraically closed field.
+\section{Some definitions}
+
+\begin{enumerate}
+\item A {\em variety over $C$} is an integral separated scheme
+$X$ together with a morphism $p: X \ra \Spec(C)$ of finite type.\\
+\item  A {\em curve over a field $C$} means a smooth
+projective geometrically connected variety of dimension $1$ over
+$C$. \\
+\item  Let $C$ be a field and let $p: X \ra\Spec(C)$ be a variety.\\
+ For any $\sigma \in \Aut(C)$, 
+$X^\sigma/C$ is  the variety consisting of the scheme $X$ and the
+"structure morphism" $X \,\, \stackrel{p}{\longrightarrow} \,\,
+\Spec(C) \,\, \stackrel{\Spec(\sigma)}{\longrightarrow} \,\,
+\Spec(C)$.\\
+
+\item  The {\em moduli field} of a variety $X/C$
+is the field $M(X) := C^{U(X)}$ fixed by the subgroup
+\[ U(X) := \{\sigma \in \Aut(C): X^\sigma/C \textrm{ is isomorphic
+to }X/C\}\] of $\Aut(C)$.\\
+\item A  variety $X/C$ {\em is defined over the subfield $K$ of $C$}\\
+ $ \Leftrightarrow$  there is a variety $X_K/K$ such that
+$X/C$ is isomorphic $X_K \times_K C/C$\\
+$\Leftrightarrow$ $X/C$ can
+covered by affine varieties which are given by polynomials with
+coefficients in $K$.
+\item A subgroup $U$ of $\Aut(C)$ {\em closed}, iff there is a
+subfield $K$ of $C$ with $U = \Aut(C/K)$.
+\end{enumerate}
+\section{Some results}
+We have following classical results from Field theory.\\
+\begin{enumerate}
+\item  $ C^{\Aut(C/K)} = K.$
+\item  Let $U$ be a subgroup of $\Aut(C)$ such
+that there is a finite field extension $K/C^U$ with $\Aut(C/K)
+\subseteq U$. Then $U$ is closed.
+
+\item There is a bijective Galois correspondence between the set of
+subfields of $C$ and the set of closed subgroups of $\Aut(C)$.
+In particular we have $U= \Aut(C/C^U)$ for any closed subgroup $U$ of
+$\Aut(C)$.\\
+\item  Let $U$ be a subgroup of $\Aut(C)$ and $V$
+a subgroup of $U$ of finite index. Then the field extension
+$C^V/C^U$ is finite. If $V$ is a normal subgroup of $U$ or if $U$
+is closed, then we have $[C^V: C^U] \le [U:V]$. If $V$ is closed,
+then we even have $[C^V:C^U] = [U:V]$.
+\end{enumerate}.\\
+
+\section{Some more results }
+\begin{enumerate}
+\item{\em Riemann Hurwitz formula}: Let $X$ and $Y$ be compact Riemann surfaces, and suppose that there is a non-constant degree $d$  holomorphic map $f:X\rightarrow Y$,with total ramification index of $f$ as $b$,then \\
+ $2(g_{X}-2)=d(g_{Y}-2)+b$
+ \item There is a bijection between the conjugacy classes of subgroup of finite index of $\pi_{1}(\PP^{1} - \{0,1, \infty\} ,*)$ and isomorphism classes of finite coverings $X$ of  $\PP^1(\CC)$ ramified only over 0, 1 and $\infty$.
+\item Let G be a finite group acting holomorphically and effectively on a compact Riemann surface $X$. Then $X/G$ exists and is a Riemann surface with quotient map $\pi:X\rightarrow Y =X/G$. Suppose there are precisely $k$ branch points $ y_1,.., y_{k}$ in $Y$, with $\pi$ having multiplicity $r_i$ at the $ |G|/r_{i}$ points above $y_{i}$. Then
+\bdm
+2g_{X}-2 =|G|(2g_{Y}-2)+\sum_{i=1}^{k}\frac{|G|}{r_i}(r_{i}-1)
+         =|G|[(2g_{Y}-2)+\sum_{i=1}^{k}(1-\frac{1}{r_i})]
+\edm
+
+\item{\em Riemann-Roch theorem} : If D is a divisor on the compact Riemann Surface X, we have 
+\bdm
+ dim_{\CC}H^{0}(X,\mathcal{O}_D)- dim_{\CC}H^{0}(X,\Omega_{-D})=degD +1-g_{X} 
+\edm
+ 
+\end{enumerate}
+\section{Triangle group}
+\begin{defn}A triangle group  $\Delta(p,q,r)$ is defined by the presentation \\
+  $<a,b|a^p = b^q = (ab)^r=1>$.
+\end{defn}
+\begin{thm} A triangle group is $\Delta(p,q,r)$ is finite iff $\frac{1}{p}+\frac{1}{q}+ \frac{1}{r}>1$
+\end{thm}
+
+\begin {proof}
+Let  $G=\Delta(p,q,r)$ be finite. It acts on $ \PP^1(\CC)$ holomorphically and effectively with 
+$Y=X/G= \PP^1(\CC)$ again. If set branch point to $0,~1,~\infty$ using certain some fractional linear transformation with multiplicity $ p~,~q,~r$ respectively.
+Let there be $p^{'},~q^{'}$and $r^{'}$ number of points over $p,~q$ and $r$ respectively. We get 
+\bdm
+2g_{X}-2 =|G|[(2g_{Y}-2)+(1-\frac{1}{p})+(1-\frac{1}{q})+(1-\frac{1}{r})]
+\edm
+But $g_{Y}=g_{ \PP^1(\CC)}=0$
+ \bdm
+ \Rightarrow \frac{2}{|G|}=-2+(3 -\frac{1}{p} +\frac{1}{q} + \frac{1}{r})
+\edm
+ or
+ \bdm 
+ \frac{1}{p} +\frac{1}{q} + \frac{1}{r}=1+\frac{2}{|G|}
+\edm
+or 
+\bdm
+ \frac{1}{p} +\frac{1}{q} + \frac{1}{r}>1
+\edm
+
+Conversely, let 
+\bdm
+ \frac{1}{p} +\frac{1}{q} + \frac{1}{r}>1
+\edm
+Then we can have only following possibities for $\Delta(p,q,r)$,
+
+$\Delta(1,n,n)$~~~~~ (Cyclic group of order $n$).\\
+$\Delta(2,n,2)$~~~~~ (Dihedral group of of order $2n$).\\
+$\Delta(2,3,3)$~~~~~ (Alternating group on 4 symbols, $A_4$).\\
+$\Delta(2,3,4)$~~~~~ (Alternating group on 5 symbols, $A_5$).\\
+$\Delta(2,3,5)$~~~~~ (Symmetric group on 5 elements, $S_5$).\\
+Which are finite in all the cases. 
+
+\end{proof}
+
+

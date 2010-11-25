@@ -1,0 +1,82 @@
+
+\section{Definitions}
+We define Grothendieck dessin in this chapter and give some examples.
+By segment we mean an open 1-cell.And we use term open cell for open 2-cell.\\
+\begin{defn}
+A Grothendieck dessin is a triple $X_{0} \subset X_{1} \subset X_{2}$ where
+$X_{2}$ is the topological model of a compact, connected, oriented Riemann surface, $X_{0}$ is a finite set of points,
+ $X_{1}/X_{0}$ is a finite disjoint union of segments  and  $X_{2}/X_{1}$ is a finite disjoint union of open cells, such that a bipartite structure can be put on the set of vertices $X_{0}$; namely the vertices can be marked
+ with two distinct marks in such a way that the the direct neighbors of any given vertex are all of opposite mark.
+\end{defn}
+
+\begin{defn}
+Two dessins $D=X_{0} \subset X_{1} \subset X_{2}$ and $D'=X'_{0} \subset X'_{1} \subset X'_{2}$
+are isomorphic if there exists a homeomorphism from $X_{2}$ into  $X'_{2}$ inducing a homeomorphism
+from $X_{1}$ into  $X'_{1}$ and one from $X_{0}$ into  $X'_{0}$. We sometimes use the terminology abstract dessin
+for an isomorphism class of dessins. This indicates that the structure of the dessin is determined, but it is not associated
+with any particular embedding into a complex topological surface.
+\end{defn}
+Because of the corollary given above, in studying the correspondence of Belyi pairs to dessins
+we may restrict ourselves to the ``clean dessins'' as does Grothendieck in {G}; we then have the simpler definition.
+\begin{defn}
+A pre-clean Grothendieck dessin is a triple $X_{0} \subset X_{1} \subset X_{2}$ where
+$X_{2}$ is the topological model of a compact, connected, oriented Riemann surface , $X_{0}$ is a finite set of points,
+ $X_{1}/X_{0}$ is a finite disjoint union of segments  and  $X_{2}/X_{1}$ is a finite disjoint union of open cells.
+\end{defn}
+\begin{defn}A Clean dessin is a preclean Grothendieck Dessin which is also a graph.
+\end{defn}
+\begin{rmk}
+In this definition it is to be understood that all vertices in $X_{0}$ are considered to have the same
+"mark" , and somewhere on each edge is a vertex of the opposite mark (it can be anywhere on the edge, even on the end if the edge is a tail, as long as it does not coincide
+with any of the vertices in $X_{0}$); this puts a natural bipartite structure on the dessin.\\
+In order to prepare the ground for the Grothendieck correspondence, we need to introduce the flag set of a
+pre-clean dessin and the action of the cartographical group on it.\\
+\end{rmk}
+\begin{defn}
+A marking on a pre-clean dessin is a fixed choice of one point on each component of $X_{1}/X_{0}$ , and one point in each open cell of $X_{2}/X_{1}$.
+ We will always use the notation $\bullet$~~ for a point in $X_{0}$ , $\star$ ~~for a point in $X_{1}/X_{0}$  and $\circ$ ~~for a point in $X_{2}/X_{1}$
+\end{defn}
+\begin{defn}
+Let $D$ be a pre-clean dessin with a fixed marking . Then the flag set $F(D)$ of $D$ is the set of triangles
+whose three vertices are marked $\bullet,\star$ and $\circ$ in such a way that $\bullet$ is in the closure of the segment
+containing $\star$, and that segment is in the closure of the open cell containing $\circ$ . The oriented flag
+set $F^{+}(D)$ is the set of flags the order of whose vertices is $\circ-\bullet-\star$ when read counterclockwise.
+\end{defn}
+\section{Some examples of dessins}
+ This three dessin are defined over cubic fields, permutable by $Gal(\bar{\QQ}/\QQ)$.They lie in the field of decompositon of the polynomial 
+\bdm
+25t^{3}-12t^{2}-24t-16=25(t-a)(t-a_{+})(t-a_{-})
+\edm 
+we agree $a\in \mathbb{R}$, $Im(a_{+})>0,~Im(a_{-})<0$ and get following dessins.\\
+\includegraphics{vijay4.pdf}
+
+\subsection{Galois dessins}
+ 
+The first family corresponds to the dessins consisting of a star with $n$ rays where $n$ is a positive integer corresponding to $\Delta(1,n,n)$
+A corresponding Belyi function is $y=f(x)=x^{n}$ where $n$ is the degree of the covering, totally ramified over $0$ to $\infty$ and unramified elsewhere.
+We call these dessins $C_{n}$. Their topological Galois group is the cyclic group with $n$ elements, $C_{n}$.\\
+The dessin given below is for $n=6$
+\includegraphics{tree.pdf}\\
+
+The second family corresponds to the polygon with $2n$ edges and triangle group $\Delta(2,n,n)$ and admits the following Belyi function
+$-4y=x^{n}+x^{-n}-2.$
+We call these dessins $D_{2n}$. Their topological galois group is the dihedral group with $2n$ elements, $D_{2n}$.\\
+We then have three coverings consisting of
+\begin{itemize}
+   \item The tetrahedron which we call $T$ of degree 12 and with Galois group the alternating
+    permutation group on 4 letters $A_{4}$and triangle group $\Delta(2,3,3)$. The corresponding Dessin:(Here vertices are points where egdes meet and arrow indicates edges with tail.)
+  \includegraphics{vijay1.pdf}\\
+Belyi's function :$yx^{3}(x^{3}+8)^{3}=2^{6}(x^{3}-1)^{3}.$\\
+
+  \item The octahedron $O$, of degree 24 with Galois group the full symmetric group on 4 letters $S_{4}$ and triangle group $\Delta(2,3,4)$. A corresponding Dessin is given by :
+
+ \includegraphics{vijay2.pdf}\\
+Belyi's function :$y(x^{8}+14 x^{4}+1)^{3}=2^{2}3^{3}x^{4}(x^{4}-1)^{4}.$\\
+
+ \item The icosahedron $I$, of degree 60 with Galois group the alternating
+    permutation group on 5 letters $A_{5}$ and triangle group $\Delta(2,3,5)$. A corresponding Belyi function is given by
+
+$y(x^{20}+228 x^{15}+494x^{10}-228x^{15}+1)^{3}=x^{5}(x^{10}-11x^{5}-1)^{5}.$\\
+ and dessin :
+  \includegraphics{vijay3.pdf}\\
+\end{itemize}

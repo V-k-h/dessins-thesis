@@ -1,0 +1,52 @@
+\documentclass[11pt,fullpage,oneside]{book}
+\input{command.tex}
+\parskip 0.1cm
+
+
+\begin {document}
+\frontmatter
+\pagestyle{empty}
+
+\input {title}
+\newpage
+\input{bon}
+\newpage
+\input {abst}
+ 
+
+\tableofcontents
+
+\chapter {Acknowledgements}
+\input {ack.tex}
+\mainmatter
+\pagestyle {plain}
+\chapter{Introduction}
+\input {intro.tex}
+
+\chapter {Preliminaries}
+\input {chapter1.tex}
+
+\chapter {Belyi's Theorem}
+\input {chapter2.tex}
+
+
+\chapter {Grothendieck Dessins}
+\input {chapter3.tex}
+
+\chapter {Grothendieck Correspondence}
+\input {chapter4.tex}
+
+\chapter {Action of $Gal(\bar{\mathbb{Q}}/\mathbb{Q})$ on dessins }
+\input {chapter5.tex}
+
+\chapter {Dessins to Belyi's function and vice versa in genus $0$ case}
+\input {chapter6.tex}
+
+\backmatter
+\addtocontents{toc}{\contentsline {chapter}{Bibliography}{\thepage}}
+\begin{thebibliography} {30}
+\input{ref}
+\end{thebibliography}
+
+\end {document}
+
