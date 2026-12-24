@@ -1,0 +1,149 @@
+\chapter{Grothendieck Dessins}\label{ch:dessins}
+
+We define Grothendieck dessins and give some examples. By a \emph{segment} we mean an open $1$-cell, and by an \emph{open cell} an open $2$-cell.
+
+\section{Definitions}
+
+\begin{defn}\label{def:dessin}
+A \emph{(Grothendieck) dessin} is a triple $D=(X_0\subset X_1\subset X_2)$, where
+\begin{itemize}
+\item $X_2$ is a compact, connected, oriented topological surface;
+\item $X_0$ is a finite non-empty set of points, the \emph{vertices};
+\item $X_1\sm X_0$ is a finite non-empty disjoint union of segments;
+\item $X_2\sm X_1$ is a finite disjoint union of open cells;
+\end{itemize}
+together with a \emph{bipartite structure}: every vertex is coloured black or white, in such a way that every segment joins a black vertex to a white one. The \emph{genus} of $D$ is the genus of $X_2$, and the \emph{degree} of $D$ is the number of segments. The \emph{valency} of a vertex is the number of segments ending there. The boundary of an open cell, traversed once, consists of an even number $2k$ of segments, where a segment with the cell on both sides is counted twice; the number $k$ is the \emph{valency} of the open cell.
+\end{defn}
+
+\begin{defn}
+Two dessins $D=(X_0\subset X_1\subset X_2)$ and $D'=(X_0'\subset X_1'\subset X_2')$ are \emph{isomorphic} if there is an orientation-preserving homeomorphism $X_2\to X_2'$ which maps $X_1$ onto $X_1'$ and $X_0$ onto $X_0'$ and respects the colours. An isomorphism class of dessins is called an \emph{abstract dessin}.
+\end{defn}
+
+Every Belyi pair gives a dessin, and this is the reason for the definition.
+
+\begin{constr}\label{constr:beta}
+Let $(X,\beta)$ be a Belyi pair. We take for $X_2$ the surface $X(\CC)$ and put
+\[
+X_1=\beta^{-1}([0,1]),\qquad X_0=\beta^{-1}(\{0,1\}),
+\]
+with the points of $\beta^{-1}(0)$ black and those of $\beta^{-1}(1)$ white. Over the open interval $(0,1)$ the map $\beta$ is an unramified covering, so $X_1\sm X_0$ consists of $\deg\beta$ segments. The set $\PP^1(\CC)\sm[0,1]$ is an open disc in which $\beta$ is ramified at most over the one point $\infty$; so its preimage is a disjoint union of open discs, one for each point of $\beta^{-1}(\infty)$. The degree of the dessin is $\deg\beta$, and the valencies of the black vertices, the white vertices and the open cells are the ramification indices of $\beta$ over $0$, $1$ and $\infty$.
+\end{constr}
+
+By \cref{cor:clean} every curve over $\Qbar$ has a \emph{clean} Belyi morphism. So, like Grothendieck in \cite{G}, we may restrict ourselves to the following simpler dessins.
+
+\begin{defn}\label{def:clean}
+A dessin is \emph{pre-clean} if every white vertex has valency at most $2$, and \emph{clean} if every white vertex has valency exactly $2$.
+\end{defn}
+
+In a clean dessin the white vertices carry no information: each of them is an interior point of an arc between black vertices, which we call an \emph{edge}. So a clean dessin is the same as a non-empty finite graph (loops and multiple edges are allowed) which is embedded in a compact oriented surface such that the complement is a union of open cells. We draw clean dessins without their white vertices, and by the \emph{vertices} of a clean dessin we mean the black ones. In a pre-clean dessin there may also be edges with a black vertex at one end only; the other end is a white vertex of valency $1$. Such an edge is called a \emph{tail}. The valency of an open cell of a clean dessin is the number of edges on its boundary, where an edge is counted twice if it has the cell on both sides.
+
+If a clean dessin has $v$ vertices, $e$ edges and $f$ open cells, its degree is $2e$, and Euler's formula gives
+\begin{equation}\label{eq:euler}
+v-e+f=2-2g .
+\end{equation}
+
+\begin{defn}\label{def:flags}
+A \emph{marking} of a pre-clean dessin $D$ is a choice of one point in each open cell. We use the notation $\mb$ for black vertices, $\ms$ for white vertices and $\mo$ for the chosen points in the open cells. Joining the point $\mo$ in each open cell to the vertices on the boundary of the cell, we divide $X_2$ into triangles with vertices $\mb,\ms,\mo$. These triangles are called \emph{flags}, and $\cF(D)$ denotes the set of flags. A flag is \emph{positive} if its vertices occur in the order $\mo,\mb,\ms$ when read counterclockwise. The set of positive flags is denoted by $\cF^+(D)$.
+\end{defn}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.5]
+\coordinate (a) at (0,0);\coordinate (b) at (3,0);\coordinate (s) at (1.5,0);
+\coordinate (f) at (1.5,1.35);\coordinate (g) at (1.5,-1.35);
+\fill[accent!18] (f)--(a)--(s)--cycle;\fill[accent!18] (g)--(b)--(s)--cycle;
+\draw[thin] (a)--(f)--(b)--(g)--cycle (f)--(g);
+\draw[dessin edge] (a)--(b);
+\foreach \p in {a,b} \node[bv] at (\p) {};
+\node at (s) [fill=white,inner sep=0pt] {$\ms$};
+\foreach \p in {f,g} \node[circle,draw,fill=white,inner sep=0pt,minimum size=4pt] at (\p) {};
+\node[lab] at (1.05,0.42) {$F$};\node[lab] at (2.0,0.42) {$\sigma_0F$};
+\node[lab] at (1.02,-0.42) {$\sigma_2F$};\node[lab] at (2.02,-0.42) {$\rho_1F$};
+\node[lab] at (0.45,0.95) {$\sigma_1F$};
+\end{tikzpicture}
+\caption{The four flags at an edge of a clean dessin; the positive ones are shaded. The operations $\sigma_i$ and $\rho_1$ are defined in \cref{ch:corr}.}\label{fig:flags}
+\end{figure}
+
+Each segment of $D$ is a side of exactly one positive and one negative flag. So $|\cF^+(D)|$ is the degree of $D$ and $|\cF(D)|=2|\cF^+(D)|$. If $D$ is clean with $e$ edges, there are $2e$ positive flags, and they correspond to the $2e$ oriented edges: to a positive flag we attach its edge, oriented away from its vertex $\mb$. The open cell of the flag then lies to the left of the oriented edge.
+
+\section{Galois dessins}\label{sec:galoisdessins}
+
+A dessin is called a \emph{Galois dessin} or \emph{regular} if it comes from a Belyi morphism which is a Galois covering $\beta\colon X\to\PP^1(\CC)$. Let $G$ be the Galois group, and let $p,q,r$ be the ramification indices over $0,1,\infty$. The group $G$ is a quotient of $\Delta(p,q,r)$, and if $X=\PP^1(\CC)$, then $G\cong\Delta(p,q,r)$ by \cref{lem:kernel} (for $p,q,r\ge2$), and the possibilities are listed in \cref{tab:triangle}.
+
+\subsection*{The stars}
+Let $\beta(x)=x^n$. This covering is totally ramified over $0$ and $\infty$ and unramified elsewhere, so $(p,q,r)=(n,1,n)$. The dessin is a star with $n$ rays, see \cref{fig:cycdih}. The Galois group is cyclic of order $n$. The dessin is pre-clean, and its edges are tails.
+
+\subsection*{The polygons}
+Let
+\[
+\beta(x)=-\tfrac14\bigl(x^n+x^{-n}-2\bigr)=-\frac{(x^n-1)^2}{4x^n},\qquad 1-\beta(x)=\frac{(x^n+1)^2}{4x^n}.
+\]
+Here $(p,q,r)=(2,2,n)$ and the Galois group is dihedral of order $2n$. The dessin is clean. It is the regular $n$-gon on the unit circle; its vertices are the $n$-th roots of unity, and the white points are the $n$-th roots of $-1$.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.45\textwidth}\centering\input{figures/star}\caption{$\beta=x^6$}\end{subfigure}
+\begin{subfigure}{0.45\textwidth}\centering\input{figures/polygon}\caption{$\beta=-(x^6-1)^2/4x^6$}\end{subfigure}
+\caption{A star and a polygon.}\label{fig:cycdih}
+\end{figure}
+
+\subsection*{The Platonic solids}
+Projecting the edges of a tetrahedron, an octahedron or an icosahedron from the centre to the circumscribed sphere, we obtain three clean Galois dessins. \Cref{tab:platonic} gives their Belyi functions, in coordinates for which one vertex is at $\infty$.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+& degree & $(p,q,r)$ & group & \multicolumn{1}{c}{Belyi function}\\ \midrule
+tetrahedron & $12$ & $(3,2,3)$ & $A_4$ & $\beta=\dfrac{2^6(x^3-1)^3}{x^3(x^3+8)^3}$\\
+octahedron & $24$ & $(4,2,3)$ & $S_4$ & $\beta=\dfrac{2^2\,3^3\,x^4(x^4-1)^4}{(x^8+14x^4+1)^3}$\\
+icosahedron & $60$ & $(5,2,3)$ & $A_5$ & $\beta=\dfrac{2^6\,3^3\,x^5(x^{10}-11x^5-1)^5}{(x^{20}+228x^{15}+494x^{10}-228x^5+1)^3}$\\[6pt] \bottomrule
+\end{tabular}
+\caption{Belyi functions of the Platonic solids.}\label{tab:platonic}
+\end{table}
+
+That these functions are clean Belyi functions follows from the identities
+\begin{align*}
+x^3(x^3+8)^3-2^6(x^3-1)^3&=(x^6-20x^3-8)^2,\\
+(x^8+14x^4+1)^3-2^2\,3^3\,x^4(x^4-1)^4&=(x^{12}-33x^8-33x^4+1)^2,\\
+(x^{20}+228x^{15}+494x^{10}-228x^5+1)^3&-2^6\,3^3\,x^5(x^{10}-11x^5-1)^5\\
+&=(x^{30}-522x^{25}-10005x^{20}-10005x^{10}+522x^5+1)^2,
+\end{align*}
+together with \cref{lem:clean} below: the number of vertices and open cells is $8$, $14$ and $32$ respectively, which is $e+2$ for $e=6,12,30$. The dessins are shown in \cref{fig:platonic}.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.45\textwidth}\centering\input{figures/tetrahedron}\caption{tetrahedron}\end{subfigure}
+\begin{subfigure}{0.45\textwidth}\centering\input{figures/octahedron}\caption{octahedron}\end{subfigure}\\[10pt]
+\begin{subfigure}{0.8\textwidth}\centering\input{figures/icosahedron}\caption{icosahedron}\end{subfigure}
+\caption{The sets $\beta^{-1}([0,1])$ for the functions in \cref{tab:platonic}, computed numerically. The arrows indicate edges which run to the vertex at $\infty$; white points are the points over $1$.}\label{fig:platonic}
+\end{figure}
+
+\section{Three trees over a cubic field}\label{sec:cubic}
+
+The following example shows that the arithmetic of a dessin can be non-trivial even when the drawing is very simple. We look for polynomials $P\in\CC[z]$ of degree $6$ which, up to a constant factor, are Belyi functions such that the black vertices have valencies $3,2,1$ and the white vertices have valencies $2,2,1,1$. As $\infty$ is the only pole, the dessin has only one open cell and is therefore a tree. We may place the black vertices of valency $3$ and $2$ at $0$ and $1$. Then
+\[
+P_t(z)=z^3(z-1)^2(z-t),\qquad t\neq0,1,
+\]
+and
+\[
+P_t'(z)=z^2(z-1)\,\bigl(6z^2-(5t+4)z+3t\bigr).
+\]
+The roots $w_1,w_2$ of the quadratic factor must be distinct, and they must be the white vertices of valency $2$. So we need $P_t(w_1)=P_t(w_2)$. The remainder of $P_t$ on division by the quadratic factor is a polynomial of degree at most $1$ in $z$, and the coefficient of $z$ in it is
+\[
+-\frac{1}{7776}\,(25t^2-32t+16)\,(25t^3-12t^2-24t-16).
+\]
+The first factor is the discriminant $(5t+4)^2-72t$ of the quadratic polynomial, so it does not vanish. Therefore $P_t(w_1)=P_t(w_2)$ if and only if
+\begin{equation}\label{eq:cubic}
+25t^3-12t^2-24t-16=0 .
+\end{equation}
+This polynomial is irreducible over $\QQ$. It has one real root $a\approx1.448$ and two complex conjugate roots $a_\pm\approx-0.484\pm0.456\,i$. For each root $t$ the function $\beta_t=P_t/P_t(w_1)$ is a Belyi function, and we obtain exactly the three trees in \cref{fig:cubic}. Each tree has a vertex of valency $3$ from which three paths start: their lengths are $4,1,1$ for $t=a$ and $1,2,3$, in the two possible cyclic orders, for $t=a_\pm$. We return to this example in \cref{ex:cubicorbit}.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.4\textwidth}\centering\input{figures/treereal}\caption{$t=a$}\end{subfigure}
+\begin{subfigure}{0.29\textwidth}\centering\input{figures/treeplus}\caption{$t=a_+$}\end{subfigure}
+\begin{subfigure}{0.29\textwidth}\centering\input{figures/treeminus}\caption{$t=a_-$}\end{subfigure}
+\caption{The three trees $\beta_t^{-1}([0,1])$, computed numerically.}\label{fig:cubic}
+\end{figure}

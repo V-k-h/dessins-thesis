@@ -1,0 +1,136 @@
+\chapter{Belyi's Theorem}\label{ch:belyi}
+
+In this chapter we give a complete proof of Belyi's theorem, following K\"ock \cite{Bernhard}. As before, $C$ is an algebraically closed field of characteristic $0$. Let $X$ be a curve over $C$ and let $t\colon X\to\PP^1_C$ be a finite morphism. We denote the function field of $X$ by $K(X)$ and regard $t$ as an element of $K(X)$, so that $K(X)$ is a finite extension of the rational function field $C(t)$. We write $\Crit(t)$ for the set of critical values of $t$, and $\Aut(t)$ for the group of automorphisms $f$ of $X/C$ with $t\circ f=t$.
+
+\section{The moduli field of a morphism}
+
+For $\sigma\in\Aut(C)$ we identify $(\PP^1_C)^\sigma$ with $\PP^1_C$ in the natural way, so that $t^\sigma$ is a morphism $X^\sigma\to\PP^1_C$.
+
+\begin{defn}
+Let $U(X,t)$ be the group of all $\sigma\in\Aut(C)$ for which there is an isomorphism $f_\sigma\colon X\to X^\sigma$ over $C$ such that the diagram
+\[
+\begin{tikzcd}[column sep=small]
+X \arrow[rr,"f_\sigma"] \arrow[dr,"t"'] && X^\sigma \arrow[dl,"t^\sigma"]\\
+& \PP^1_C &
+\end{tikzcd}
+\]
+commutes. The \emph{moduli field} of $t$ is $M(X,t):=C^{U(X,t)}$.
+\end{defn}
+
+\begin{rmk}\label{rmk:semilinear}
+Since $U(X,t)\subseteq U(X)$, we have $M(X)\subseteq M(X,t)$. The group $U(X,t)$ has the following description in terms of function fields. An automorphism $\sigma$ of $C$ acts on $C(t)$ through the coefficients and fixes $t$; we have $\sigma\in U(X,t)$ if and only if this automorphism of $C(t)$ extends to an automorphism $\varphi_\sigma$ of the field $K(X)$. Indeed, the natural $\sigma$-semilinear isomorphism $K(X)\to K(X^\sigma)$ maps $t$ to $t^\sigma$, and its composition with $f_\sigma^*\colon K(X^\sigma)\to K(X)$ is such an extension; the converse is similar.
+\end{rmk}
+
+\begin{thm}\label{thm:defined}
+The curve $X$ and the morphism $t$ are defined over a finite extension of $M(X,t)$. If $t$ is a Galois covering, i.e.\ if $K(X)/C(t)$ is a Galois extension, then $X$ and $t$ are defined over $M(X,t)$ itself.
+\end{thm}
+\begin{proof}
+Choose a rational point $Q\in\QQ\subset\PP^1(C)$ which is not a critical value of $t$, and choose $P\in t^{-1}(Q)$. By \cref{thm:RR}, applied to the divisor $(g_X+1)[P]$, there is a non-constant function on $X$ whose only pole is $P$. Among all such functions we choose $z$ so that $m:=-\ord_P(z)\ge1$ is minimal.
+
+\emph{Step 1: $K(X)=C(t,z)$.} Let $Y$ be the curve with function field $C(t,z)$, so that $t$ and $z$ factor through a morphism $\pi\colon X\to Y$. The function $z$ on $X$ has the single pole $P$, so $P$ is totally ramified over $C(z)$ and therefore $\pi$ is totally ramified at $P$. On the other hand $t$ is unramified at $P$, so $\pi$ is unramified at $P$. Hence $\deg\pi=1$.
+
+\emph{Step 2: normalisation of $z$.} Let $V:=\{x\in K(X):\operatorname{div}(x)+m[P]\ge0\}\cup\{0\}$. Then $V=C\oplus Cz$: given $x\in V$, there is $\alpha\in C$ such that $x-\alpha z$ has a pole of order less than $m$ at $P$ and no other pole, so $x-\alpha z$ is constant by the minimality of $m$. As $Q\notin\Crit(t)$, the function $t-Q$ is a local parameter at $P$. Replacing $z$ by a function $\alpha z+\beta$ with $\alpha,\beta\in C$, $\alpha\ne0$, we may assume that the Laurent expansion of $z$ in powers of $t-Q$ has leading coefficient $1$ and constant coefficient $0$. The function $z$ is uniquely determined by the three properties
+\begin{equation}\label{eq:z}
+z\in V,\qquad z=(t-Q)^{-m}+\cdots,\qquad \text{the coefficient of }(t-Q)^0\text{ is }0 .
+\end{equation}
+
+\emph{Step 3: a group action.} Let $U(X,t,P)$ be the set of all $\sigma\in U(X,t)$ for which the extension $\varphi_\sigma$ in \cref{rmk:semilinear} can be chosen so that it fixes the place $P$. Such a $\varphi_\sigma$ is unique, because two choices differ by an element of $\Aut(t)$ which fixes $P$, and $\Aut(t)$ acts freely on the unramified fibre $t^{-1}(Q)$. Hence $\sigma\mapsto\varphi_\sigma$ is an action of the group $U(X,t,P)$ on $K(X)$ by field automorphisms which fix $t$ and restrict to $\sigma$ on $C$.
+
+The group $U(X,t)$ acts on the finite set $t^{-1}(Q)/\Aut(t)$: since $Q$ is rational, every $\varphi_\sigma$ permutes the places above $Q$, and another choice of $\varphi_\sigma$ changes the result by an element of $\Aut(t)$. The stabiliser of the class of $P$ is $U(X,t,P)$. So $U(X,t,P)$ has finite index in $U(X,t)$. If $t$ is a Galois covering, then $\Aut(t)$ is transitive on $t^{-1}(Q)$ and $U(X,t,P)=U(X,t)$.
+
+\emph{Step 4: conclusion.} Let $\sigma\in U(X,t,P)$. As $\varphi_\sigma$ fixes $P$ and $t-Q$ and maps the coefficients of Laurent expansions by $\sigma$, the function $\varphi_\sigma(z)$ again has the properties \eqref{eq:z}. Hence $\varphi_\sigma(z)=z$. It follows that the minimal polynomial $\mu$ of $z$ over $C(t)$ is invariant under $U(X,t,P)$, so its coefficients lie in $k(t)$, where $k:=C^{U(X,t,P)}$. By \cref{prop:galois}(4), $k$ is a finite extension of $M(X,t)$, and $k=M(X,t)$ if $t$ is a Galois covering.
+
+The polynomial $\mu$ is irreducible over $C(t)$. Therefore $K_0:=k(t)[Z]/(\mu)$ is a function field over $k$, in which $k$ is algebraically closed, with $K_0\otimes_{k(t)}C(t)=K(X)$. By the correspondence between curves and function fields, $K_0\supseteq k(t)$ gives a curve $X_k$ over $k$ and a morphism $t_k\colon X_k\to\PP^1_k$ whose base change to $C$ is $(X,t)$.
+\end{proof}
+
+\section{Finiteness}\label{sec:finiteness}
+
+From now on $C=\CC$.
+
+\begin{thm}\label{thm:finite}
+Let $S$ be a finite subset of $\PP^1(\CC)$ and $d\ge1$. There are only finitely many isomorphism classes of pairs $(X,t)$, where $X/\CC$ is a curve and $t\colon X\to\PP^1_\CC$ is a finite morphism of degree $d$ whose critical values lie in $S$.
+\end{thm}
+\begin{proof}
+We may enlarge $S$ and assume that $S\neq\emptyset$. By \cref{thm:RET} it suffices to show that $\pi:=\pi_1(\PP^1(\CC)\sm S)$ has only finitely many subgroups of index $d$. The group
+\[
+\pi\cong\Bigl\langle\gamma_s,\ s\in S\ \Big|\ \prod_{s\in S}\gamma_s=1\Bigr\rangle
+\]
+is free of rank $|S|-1$; in particular it is finitely generated. A subgroup $H$ of index $d$ is the stabiliser of the point $1$ for some action of $\pi$ on $\{1,\dots,d\}$: number the cosets of $H$ so that $H$ itself has number $1$. Such an action is determined by the images of finitely many generators in the finite symmetric group $S_d$. So there are only finitely many possibilities.
+\end{proof}
+
+\begin{cor}\label{cor:moduli}
+Let $X/\CC$ be a curve, $t\colon X\to\PP^1_\CC$ a finite morphism, and $K$ a subfield of $\CC$ such that the critical values of $t$ are $K$-rational. Then $M(X,t)$ is contained in a finite extension of $K$.
+\end{cor}
+\begin{proof}
+For $\sigma\in\Aut(\CC/K)$ the morphism $t^\sigma\colon X^\sigma\to\PP^1_\CC$ has degree $\deg t$ and critical values $\sigma(\Crit(t))=\Crit(t)$. By \cref{thm:finite} the orbit of the isomorphism class of $(X,t)$ under $\Aut(\CC/K)$ is finite. So its stabiliser $V=U(X,t)\cap\Aut(\CC/K)$ has finite index in $\Aut(\CC/K)$. By \cref{prop:galois}, parts (4) and (1), $\CC^V$ is a finite extension of $\CC^{\Aut(\CC/K)}=K$, and $M(X,t)=\CC^{U(X,t)}\subseteq\CC^V$.
+\end{proof}
+
+\section{Reduction of the critical values}
+
+We shall often use that for finite morphisms $f\colon X\to Y$ and $g\colon Y\to Z$ of curves
+\begin{equation}\label{eq:crit}
+\Crit(g\circ f)=\Crit(g)\cup g(\Crit(f)),
+\end{equation}
+which follows from the multiplicativity of ramification indices.
+
+\begin{lem}\label{lem:critN}
+Let $N$ be an algebraically closed subfield of $\CC$, and let $t\colon X\to\PP^1_\CC$ be a finite morphism of curves which is defined over $N$. Then the critical values of $t$ are $N$-rational.
+\end{lem}
+\begin{proof}
+Let $t_N\colon X_N\to\PP^1_N$ be a model of $t$ over $N$. The set of ramification points of $t$ is the support of the sheaf $\Omega^1_{X/\PP^1_\CC}$, which is the pull-back of $\Omega^1_{X_N/\PP^1_N}$. The support of the latter is a finite set of closed points of $X_N$. As $N$ is algebraically closed, these points and their images under $t_N$ are $N$-rational.
+\end{proof}
+
+\begin{lem}\label{lem:poly1}
+Let $S$ be a finite subset of $\Qbar$. Then there is a non-constant polynomial $p\in\QQ[z]$ such that $p(S)$ and the critical values of $p\colon\PP^1_\CC\to\PP^1_\CC$ lie in $\QQ\cup\{\infty\}$.
+\end{lem}
+\begin{proof}
+We may assume that $S$ is stable under $\GalQ$, and use induction on $n=|S|$. If $n\le1$, then $S\subset\QQ$ and we take $p=z$. Let $n>1$. Then $p_1:=\prod_{s\in S}(z-s)$ lies in $\QQ[z]$, has degree $n$, and $p_1(S)=\{0\}$. Let
+\[
+S_1:=\{p_1(r): r\in\Qbar,\ p_1'(r)=0\}.
+\]
+This set has at most $n-1$ elements and is stable under $\GalQ$, and $\Crit(p_1)=S_1\cup\{\infty\}$. By induction there is a non-constant $p_2\in\QQ[z]$ such that $p_2(S_1)$ and $\Crit(p_2)$ lie in $\QQ\cup\{\infty\}$. Put $p:=p_2\circ p_1$. Then $p(S)=\{p_2(0)\}\subset\QQ$, and by \eqref{eq:crit} $\Crit(p)=\Crit(p_2)\cup p_2(\Crit(p_1))\subset\QQ\cup\{\infty\}$.
+\end{proof}
+
+\begin{lem}\label{lem:poly2}
+Let $T$ be a finite subset of $\QQ$. Then there is a non-constant polynomial $q\in\QQ[z]$ such that $q(T)\subseteq\{0,1\}$ and the critical values of $q\colon\PP^1_\CC\to\PP^1_\CC$ lie in $\{0,1,\infty\}$.
+\end{lem}
+\begin{proof}
+We use induction on $r=|T|$. If $r\le2$, there is a polynomial $q$ of degree $1$ with $q(T)\subseteq\{0,1\}$. Let $r\ge3$. After an affine transformation $z\mapsto\alpha z+\beta$ with $\alpha,\beta\in\QQ$ we may assume that $0,1\in T$ and that $T$ contains a point strictly between $0$ and $1$. We write this point as $\frac{m}{m+n}$ with integers $m,n\ge1$ and consider \emph{Belyi's polynomial}
+\begin{equation}\label{eq:belyipoly}
+q_1(z):=\frac{(m+n)^{m+n}}{m^mn^n}\,z^m(1-z)^n\in\QQ[z].
+\end{equation}
+Up to a constant, $q_1'(z)$ equals $z^{m-1}(1-z)^{n-1}\bigl(m-(m+n)z\bigr)$. So the finite critical points of $q_1$ lie in $\{0,1,\frac m{m+n}\}$. As $q_1(0)=q_1(1)=0$ and $q_1(\frac m{m+n})=1$, we get $\Crit(q_1)\subseteq\{0,1,\infty\}$. The set $T_1:=q_1(T)\cup\{0,1\}=q_1(T)$ has at most $r-1$ elements. By induction there is a polynomial $q_2\in\QQ[z]$ with $q_2(T_1)\subseteq\{0,1\}$ and $\Crit(q_2)\subseteq\{0,1,\infty\}$. Then $q:=q_2\circ q_1$ has the required properties, by \eqref{eq:crit}.
+\end{proof}
+
+\section{The theorem}
+
+\begin{thm}[Belyi]\label{thm:belyi}
+A complex curve $X$ is defined over a number field if and only if there is a finite morphism $t\colon X\to\PP^1_\CC$ with at most three critical values.
+\end{thm}
+\begin{proof}
+Suppose that $t\colon X\to\PP^1_\CC$ has at most three critical values. Composing $t$ with a fractional linear transformation, we may assume that they lie in $\{0,1,\infty\}$. By \cref{cor:moduli} with $K=\QQ$, the field $M(X,t)$ is contained in a number field. By \cref{thm:defined}, $X$ is defined over a finite extension of $M(X,t)$, which is again a number field.
+
+Conversely, let $X$ be defined over a number field $K$, and let $X_K$ be a model. A non-constant function in $K(X_K)$ gives a finite morphism $t_0\colon X\to\PP^1_\CC$ which is defined over $K$. By \cref{lem:critN} with $N=\Qbar$, we have $\Crit(t_0)=S$ or $S\cup\{\infty\}$ with a finite set $S\subset\Qbar$. Let $p\in\QQ[z]$ be as in \cref{lem:poly1} for $S$. By \eqref{eq:crit}, $\Crit(p\circ t_0)\subseteq T\cup\{\infty\}$ with a finite set $T\subset\QQ$. Let $q\in\QQ[z]$ be as in \cref{lem:poly2} for $T$. Then $t:=q\circ p\circ t_0$ satisfies $\Crit(t)\subseteq\{0,1,\infty\}$.
+\end{proof}
+
+\begin{rmk}\label{rmk:polyq}
+The proof shows more: for every finite set $S\subset\Qbar$ there is a polynomial $f=q\circ p\in\QQ[z]$ with $f(S)\subseteq\{0,1\}$ and $\Crit(f)\subseteq\{0,1,\infty\}$. We shall use this in \cref{ch:galois}.
+\end{rmk}
+
+\begin{defn}\label{def:belyi}
+A finite morphism $\beta\colon X\to\PP^1_\CC$ whose critical values lie in $\{0,1,\infty\}$ is called a \emph{Belyi morphism} (or \emph{Belyi function}), and $(X,\beta)$ is called a \emph{Belyi pair}. The morphism $\beta$ and the pair $(X,\beta)$ are called \emph{pre-clean} if all ramification indices over $1$ are at most $2$, and \emph{clean} if they are all equal to $2$.
+\end{defn}
+
+\begin{cor}\label{cor:clean}
+A complex curve $X$ is defined over $\Qbar$ if and only if there is a clean Belyi morphism $\beta\colon X\to\PP^1_\CC$.
+\end{cor}
+\begin{proof}
+A curve over $\Qbar$ is defined over a number field, since it is given by finitely many equations. So by \cref{thm:belyi} it suffices to turn a Belyi morphism $\alpha$ into a clean one. Put $\beta:=4\alpha(1-\alpha)$. The polynomial $4z(1-z)$ maps $0$ and $1$ to $0$ and $\infty$ to $\infty$, and its only finite critical point is $z=\frac12$, with value $1$. So $\Crit(\beta)\subseteq\{0,1,\infty\}$. The points over $\beta=1$ are the points with $\alpha=\frac12$; there $\alpha$ is unramified and $\beta$ has ramification index $2$.
+\end{proof}
+
+\begin{prop}\label{prop:qbar}
+Every Belyi pair is isomorphic over $\CC$ to one defined over $\Qbar$. Two Belyi pairs over $\Qbar$ which are isomorphic over $\CC$ are already isomorphic over $\Qbar$.
+\end{prop}
+\begin{proof}
+The first statement follows from \cref{cor:moduli,thm:defined}. For the second, let $I$ be the set of isomorphisms $(X,\beta)\to(X',\beta')$ over $\CC$. It is finite, since $\Aut(\beta)$ is finite, and it is stable under $\Aut(\CC/\Qbar)$. So the stabiliser $V$ of an element $f\in I$ has finite index in $\Aut(\CC/\Qbar)$, and $f$ is defined over $\CC^V$. By \cref{prop:galois}(4) $\CC^V$ is a finite extension of $\Qbar$, hence equal to $\Qbar$.
+\end{proof}

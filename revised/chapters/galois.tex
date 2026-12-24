@@ -1,0 +1,145 @@
+\chapter{The Action of \texorpdfstring{$\GalQ$}{Gal(Qbar/Q)} on Dessins}\label{ch:galois}
+
+By \cref{cor:qbardessins} abstract dessins correspond to isomorphism classes of Belyi pairs $(X,\beta)$ over $\Qbar$. The group $\GalQ$ acts on these pairs by conjugation, $(X,\beta)\mapsto(X^\sigma,\beta^\sigma)$; as $0,1,\infty$ are rational, $(X^\sigma,\beta^\sigma)$ is again a Belyi pair. In this way $\GalQ$ acts on abstract dessins, and we write $D^\sigma$ for the conjugate of $D$. In this chapter we study this action for dessins of genus $0$ and $1$.
+
+\section{Invariants of the action}
+
+\begin{prop}\label{prop:invariants}
+Let $D$ be a dessin and $\sigma\in\GalQ$. The dessins $D$ and $D^\sigma$ have the same degree, the same genus, the same valencies of black vertices, white vertices and open cells (with multiplicities), and isomorphic monodromy groups. In particular $D^\sigma$ is clean if $D$ is clean.
+\end{prop}
+\begin{proof}
+Conjugation by $\sigma$ gives a bijection between the points of $X$ and those of $X^\sigma$ over $\Qbar$ which preserves ramification indices and maps $\beta^{-1}(s)$ to $(\beta^\sigma)^{-1}(s)$ for $s\in\{0,1,\infty\}$. This shows the statement on the valencies and the degree; the genus is determined by them. The monodromy group is the Galois group of the Galois closure of $K(X)$ over $\Qbar(\beta)$, and $\sigma$ induces an isomorphism between the Galois closures for $\beta$ and $\beta^\sigma$.
+\end{proof}
+
+\begin{cor}
+The orbits of $\GalQ$ on abstract dessins are finite. The stabiliser of $D$ is $\Gal(\Qbar/M)$ for a number field $M$, the \emph{moduli field} of $D$, and the orbit of $D$ has $[M:\QQ]$ elements.
+\end{cor}
+\begin{proof}
+The Belyi pair of $D$ is defined over some number field $L$, so the stabiliser contains $\Gal(\Qbar/L)$. Hence it is an open subgroup, and the statement follows from Galois theory.
+\end{proof}
+
+\begin{exmp}\label{ex:cubicorbit}
+Consider the three trees of \cref{sec:cubic}. Their Belyi functions are $\beta_t=P_t/P_t(w_1)$ with $P_t=z^3(z-1)^2(z-t)$ and $25t^3-12t^2-24t-16=0$. For $\sigma\in\GalQ$ we have $\beta_t^\sigma=\beta_{\sigma(t)}$. The cubic polynomial is irreducible and has only one real root, so its Galois group is $S_3$. Hence the three trees form one orbit, on which $\GalQ$ acts through $S_3$; complex conjugation fixes the tree for $t=a$ and interchanges the two others, which are mirror images of each other. The moduli field of each tree is the cubic field $\QQ(t)$.
+\end{exmp}
+
+\section{Elliptic curves}\label{sec:elliptic}
+
+We recall some facts about elliptic curves; for details see \cite{silverman}.
+
+\begin{enumerate}
+\item Over $\CC$ every elliptic curve, i.e.\ every curve of genus $1$ with a chosen point, is isomorphic to $\CC/\Lambda_\tau$, where $\Lambda_\tau=\ZZ\oplus\ZZ\tau$ with $\tau$ in the upper half plane $\HH=\{\tau\in\CC:\im\tau>0\}$.
+\item The group $\SL_2(\ZZ)$ acts on $\HH$ by $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}\tau=(a\tau+b)/(c\tau+d)$. The curves $\CC/\Lambda_\tau$ and $\CC/\Lambda_{\tau'}$ are isomorphic if and only if $\tau'=A\tau$ for some $A\in\SL_2(\ZZ)$. As $-1$ acts trivially, the action factors through the \emph{modular group} $\Gamma(1)=\SL_2(\ZZ)/\{\pm1\}$.
+\item Let $\HH^*=\HH\cup\PP^1(\QQ)$. The quotient $X(1)=\Gamma(1)\backslash\HH^*$ has a natural structure of a compact Riemann surface of genus $0$.
+\item The curve $\CC/\Lambda_\tau$ has the Weierstrass equation $y^2=4x^3-g_2(\tau)x-g_3(\tau)$. Its \emph{$j$-invariant} is
+\[
+j(\tau)=1728\,\frac{g_2(\tau)^3}{\Delta(\tau)},\qquad\Delta(\tau)=g_2(\tau)^3-27g_3(\tau)^2\neq0 .
+\]
+The function $j$ induces a bijection $\Gamma(1)\backslash\HH\to\CC$ and an isomorphism $X(1)\to\PP^1(\CC)$.
+\end{enumerate}
+
+Over a field $K$ of characteristic different from $2$ and $3$ every elliptic curve has an equation
+\[
+E\colon y^2=x^3+Ax+B,\qquad 4A^3+27B^2\neq0,\qquad j(E)=1728\,\frac{4A^3}{4A^3+27B^2},
+\]
+and the isomorphisms over $\Kbar$ from $E'\colon y'^2=x'^3+A'x'+B'$ to $E$ are the maps
+\begin{equation}\label{eq:weier}
+(x',y')\mapsto(x,y)=(u^2x',u^3y'),\qquad u\in\Kbar^\times,\quad A=u^4A',\quad B=u^6B' .
+\end{equation}
+
+\begin{thm}\label{thm:jinv}
+Two elliptic curves over $K$ are isomorphic over $\Kbar$ if and only if they have the same $j$-invariant.
+\end{thm}
+\begin{proof}
+We give the proof for characteristic different from $2$ and $3$; for the remaining cases see \cite{silverman}. If $E\cong E'$, then \eqref{eq:weier} shows $j(E)=j(E')$. Conversely, let $j(E)=j(E')$. Then $A^3(4A'^3+27B'^2)=A'^3(4A^3+27B^2)$, so
+\[
+A^3B'^2=A'^3B^2 .
+\]
+
+\emph{Case $A=0$.} Then $B\neq0$, so $A'=0$ and $B'\neq0$. We take $u$ with $u^6=B/B'$.
+
+\emph{Case $B=0$.} Then $A\neq0$, so $B'=0$ and $A'\neq0$. We take $u$ with $u^4=A/A'$.
+
+\emph{Case $AB\neq0$.} Then $A'B'\neq0$, since if one of $A',B'$ vanished, so would the other. Choose $u$ with $u^4=A/A'$. Then $(B/B')^2=(A/A')^3=u^{12}$, so $u^6=\pm B/B'$. If the sign is negative, we replace $u$ by $iu$ with $i^2=-1$; this does not change $u^4$ and changes the sign of $u^6$.
+
+In all cases \eqref{eq:weier} gives an isomorphism.
+\end{proof}
+
+\begin{thm}\label{thm:jexists}
+For every $j_0\in\Kbar$ there is an elliptic curve over $K(j_0)$ with $j$-invariant $j_0$.
+\end{thm}
+\begin{proof}
+For $j_0\neq0,1728$ the curve
+\[
+E\colon y^2+xy=x^3-\frac{36}{j_0-1728}\,x-\frac{1}{j_0-1728}
+\]
+has $\Delta=\dfrac{j_0^2}{(j_0-1728)^3}\neq0$ and $j(E)=j_0$. The remaining values are attained by
+\begin{align*}
+y^2+y&=x^3, &\Delta&=-27, & j&=0,\\
+y^2&=x^3+x, &\Delta&=-64, & j&=1728.
+\end{align*}
+In characteristic $2$ or $3$ we have $1728=0$; then the first curve is an elliptic curve in characteristic $2$ and the second in characteristic $3$, so that one of them can be used.
+\end{proof}
+
+\section{The action on trees}\label{sec:trees}
+
+By a \emph{tree} we mean a dessin of genus $0$ with exactly one open cell; its graph is then a tree in the usual sense. If this open cell has its marked point at $\infty$, the Belyi function has its only pole at $\infty$, so it is a polynomial. Conversely, the dessin of a Belyi function which is a polynomial is a tree. We need two lemmas on the composition of polynomials. Let $k$ be a field of characteristic $0$.
+
+\begin{lem}\label{lem:comp1}
+Let $F\in k[z]$ be a polynomial of degree $n\geq1$ and $d$ a divisor of $n$. There is at most one monic polynomial $H\in k[z]$ of degree $d$ with $H(0)=0$ such that $F=G\circ H$ for some polynomial $G\in k[z]$.
+\end{lem}
+\begin{proof}
+Let $n=md$, $G=a_mz^m+\dots+a_0$ and $H=z^d+h_{d-1}z^{d-1}+\dots+h_1z$. Then $F=a_mH^m+\dots+a_0$, and the terms other than $a_mH^m$ have degree at most $n-d$. So $a_m$ is the leading coefficient of $F$, and for $1\le i\le d-1$ the coefficient of $z^{n-i}$ in $F$ is
+\[
+a_m\bigl(m\,h_{d-i}+\text{a polynomial in }h_{d-1},\dots,h_{d-i+1}\bigr).
+\]
+As $m\neq0$ in $k$, these coefficients determine $h_{d-1},\dots,h_1$ successively.
+\end{proof}
+
+\begin{lem}\label{lem:comp2}
+Let $G,H,G',H'\in k[z]$ be non-constant polynomials with $G\circ H=G'\circ H'$ and $\deg H=\deg H'$. Then there are constants $c\in k^\times$ and $d\in k$ such that $H'=cH+d$.
+\end{lem}
+\begin{proof}
+Let $\mu,\mu'$ be the leading coefficients and $\nu,\nu'$ the constant terms of $H,H'$. The polynomials $H_1=(H-\nu)/\mu$ and $H_1'=(H'-\nu')/\mu'$ are monic with constant term $0$, and $G\circ H=G'\circ H'$ is a polynomial in $H_1$ as well as in $H_1'$. By \cref{lem:comp1}, $H_1=H_1'$.
+\end{proof}
+
+\begin{thm}\label{thm:trees}
+The action of $\GalQ$ on the set of clean trees is faithful. In particular its action on dessins of genus $0$ is faithful.
+\end{thm}
+\begin{proof}
+Let $\sigma\in\GalQ$, $\sigma\neq1$. Choose $\alpha\in\Qbar$ with $\alpha':=\sigma(\alpha)\neq\alpha$. Then $\alpha\notin\QQ$, in particular $\alpha\ne0,1$. For $\lambda\in\{\alpha,\alpha'\}$ let $f_\lambda\in\QQ(\lambda)[z]$ be the polynomial with
+\[
+f_\lambda'(z)=z^3(z-1)^2(z-\lambda),\qquad f_\lambda(0)=0 .
+\]
+Then $\sigma(f_\alpha)=f_{\alpha'}$. By \cref{rmk:polyq}, applied to the set $S$ of finite critical values of $f_\alpha$, there is a polynomial $f\in\QQ[z]$ such that $f\circ f_\alpha$ is a Belyi function. Replacing $f$ by $4f(1-f)$, we may assume that
+\[
+g_\alpha:=f\circ f_\alpha
+\]
+is a clean Belyi function, see the proof of \cref{cor:clean}. As $g_\alpha$ is a polynomial, its dessin is a tree $T_\alpha$. Since $f$ has rational coefficients, $g_{\alpha'}:=\sigma(g_\alpha)=f\circ f_{\alpha'}$, and its dessin is $T_{\alpha'}=T_\alpha^\sigma$. We show that $T_\alpha$ and $T_{\alpha'}$ are not isomorphic.
+
+Suppose they are. By \cref{thm:groth} there is an automorphism $\varphi$ of $\PP^1(\CC)$ with $g_{\alpha'}=g_\alpha\circ\varphi$. As $\infty$ is the only pole of both functions, $\varphi(\infty)=\infty$, so $\varphi(z)=az+b$ with $a\neq0$, and
+\[
+f\bigl(f_{\alpha'}(z)\bigr)=f\bigl(f_\alpha(az+b)\bigr).
+\]
+By \cref{lem:comp2} there are constants $c\neq0$ and $d$ with
+\[
+f_\alpha(az+b)=c\,f_{\alpha'}(z)+d .
+\]
+The critical points of the right-hand side are $0$, $1$ and $\alpha'$, of multiplicities $3$, $2$ and $1$. Those of the left-hand side are the points $x_1,x_2,x_3$ with $ax_1+b=0$, $ax_2+b=1$, $ax_3+b=\alpha$, of multiplicities $3,2,1$. So $x_1=0$, $x_2=1$ and $x_3=\alpha'$. The first two equations give $b=0$ and $a=1$, and the third gives $\alpha'=\alpha$, a contradiction.
+\end{proof}
+
+\section{The action in genus one}
+
+\begin{thm}\label{thm:genus1}
+The action of $\GalQ$ on the set of clean dessins of genus $1$ is faithful.
+\end{thm}
+\begin{proof}
+Let $\sigma\in\GalQ$, $\sigma\neq1$, and choose $j_0\in\Qbar$ with $\sigma(j_0)\neq j_0$. By \cref{thm:jexists} there is an elliptic curve $E$ over $\QQ(j_0)$ with $j(E)=j_0$. By \cref{cor:clean} there is a clean Belyi function $\beta$ on $E$, which we may take to be defined over $\Qbar$: compose a coordinate function $x$ on $E$ with suitable polynomials as in the proof of \cref{thm:belyi}. Let $D$ be the dessin of $(E,\beta)$. The dessin $D^\sigma$ belongs to $(E^\sigma,\beta^\sigma)$, and $j(E^\sigma)=\sigma(j_0)\neq j_0=j(E)$. By \cref{thm:jinv} the curves $E$ and $E^\sigma$ are not isomorphic. So $D^\sigma\not\cong D$.
+\end{proof}
+
+\begin{rmk}\leavevmode
+\begin{enumerate}
+\item If $D$ is a dessin of genus $1$ on a curve $E$, the same argument shows that every $\sigma$ in the stabiliser of $D$ fixes $j(E)$. So the moduli field of $D$ contains $\QQ(j(E))$; it can be larger, since it also depends on $\beta$.
+\item A dessin can be defined over a finite extension of its moduli field, by \cref{thm:defined}, but not always over the moduli field itself. To find a smallest field of definition is a difficult problem in general; see \cite{CouvGran,CH}.
+\item For orbits of dessins on which $\GalQ$ induces more complicated, for example non-solvable, groups see \cite{BUL}.
+\end{enumerate}
+\end{rmk}

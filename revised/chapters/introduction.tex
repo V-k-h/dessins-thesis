@@ -1,0 +1,29 @@
+\chapter{Introduction}
+
+\emph{Dessin d'enfant} is French for ``child's drawing''. The theory of dessins was introduced by Grothendieck in his \emph{Esquisse d'un programme} \cite{G}. It was prompted by Belyi's theorem \cite{Belyi}, which is the subject of \cref{ch:belyi}: a complex algebraic curve $X$ can be defined over a number field if and only if there is a morphism $\beta\colon X\to\PP^1(\CC)$ ramified over at most three points.
+
+After a change of coordinate on $\PP^1$ the three points are $0$, $1$ and $\infty$, and the morphism $\beta$ determines a drawing on the surface $X$, namely the graph $\beta^{-1}([0,1])$. This is the \emph{dessin} of $\beta$. The dessin in \cref{fig:child} shows why the drawings bear this name. In \cref{ch:dessins} we define dessins as purely topological objects and give examples.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[dessin edge] (0,3.2) circle (0.8);
+\draw[dessin edge] (0,2.4)--(0,1.7)--(-1.3,1) (0,1.7)--(1.3,1) (0,1.7)--(0,0.5)--(-1.1,-0.8) (0,0.5)--(1.1,-0.8);
+\foreach \p in {(0,2.4),(0,1.7),(-1.3,1),(1.3,1),(0,0.5),(-1.1,-0.8),(1.1,-0.8)} \node[bv] at \p {};
+\end{tikzpicture}
+\caption{A dessin of genus $0$ with $7$ vertices, $7$ edges and $2$ open cells.}\label{fig:child}
+\end{figure}
+
+A certain group, the \emph{oriented cartographic group}, acts on the flags of a dessin. This action leads to the \emph{Grothendieck correspondence} between isomorphism classes of dessins and isomorphism classes of Belyi pairs $(X,\beta)$, which we prove in \cref{ch:corr}. So a drawing on a topological surface determines a complex structure on that surface and, by Belyi's theorem, an algebraic curve over $\Qbar$.
+
+One of the main ideas of the theory is to study the absolute Galois group $\GalQ$ through its action on these simple combinatorial objects; this is also of interest for the inverse Galois problem. Surprisingly, the action is already faithful on dessins of genus $0$, and even on trees, and it is faithful on dessins of genus $1$. We prove this in \cref{ch:galois}.
+
+It should be possible to pass explicitly from a dessin to its Belyi pair and back. We discuss this in \cref{ch:genuszero} for genus $0$, with worked examples; many further examples can be found in \cite{Schneps,ShV}.
+
+The wider motivation is to obtain information on the group $\GalQ$ from its action on geometric objects. Since $\Pthree$ is defined over $\QQ$, there is an outer action of $\GalQ$ on its algebraic fundamental group $\widehat\pi_1$, which is the profinite completion of a free group of rank $2$, and Belyi's theorem implies that the resulting homomorphism
+\[
+\GalQ\longrightarrow\Out\bigl(\widehat\pi_1(\PP^1\sm\{0,1,\infty\})\bigr)
+\]
+is injective. Its image is contained in the Grothendieck--Teichm\"uller group $\widehat{GT}$; whether $\GalQ$ is equal to $\widehat{GT}$ is an open question. For this circle of ideas, which we do not pursue here, see \cite{Frazer,Schneps1}.
+
+\paragraph{Sources.} The results presented here are known. The proof of Belyi's theorem in \cref{ch:belyi} follows K\"ock \cite{Bernhard}. \Cref{ch:dessins,ch:corr,ch:galois,ch:genuszero} are based mainly on Schneps \cite{SchnepsArt} and Shabat--Voevodsky \cite{ShV}.

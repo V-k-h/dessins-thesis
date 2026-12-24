@@ -1,0 +1,185 @@
+\chapter{Belyi Functions in Genus Zero}\label{ch:genuszero}
+
+In this chapter we explain how to reconstruct a dessin from its Belyi function, and how to compute the Belyi function of a dessin of genus $0$. Our reference is \cite{SchnepsArt}.
+
+\section{From a Belyi function to its dessin}\label{sec:fwd}
+
+\subsection*{The permutations of a Belyi function}
+Let $\beta\colon X\to\PP^1(\CC)$ be a clean Belyi function of degree $2e$. Of course the dessin can be obtained by calculating the set $\beta^{-1}([0,1])$. It is often more convenient to compute the monodromy. Choose a base point $b$ in the upper half plane and loops $l_0,l_1$ as in the proof of \cref{thm:groth}, and let $\beta^{-1}(b)=\{x_1,\dots,x_{2e}\}$.
+
+The loops stay away from $0$, $1$ and $\infty$, so they lie in the complement $Y$ of small discs around these points. Over $Y$ the map $\beta$ is an unramified covering. So for every $i$ there is a unique path which starts at $x_i$ and lifts $l_0$. It ends at a point $x_j$ of $\beta^{-1}(b)$, and we put $s_0(i)=j$. Paths which start at different points end at different points, since the inverse path also has unique lifts. So $s_0$ is a permutation of $\{1,\dots,2e\}$. In the same way $l_1$ gives a permutation $s_1$, which is a product of $e$ disjoint transpositions since $\beta$ is clean. We put
+\[
+s_\infty:=(s_1s_0)^{-1},
+\]
+where products are read from right to left. In practice the lifts are computed numerically: we divide $l_0$ and $l_1$ into small steps and follow the solutions $x$ of $\beta(x)=l_i(\theta)$ by Newton's method.
+
+By \cref{prop:action} and the proof of \cref{thm:groth}, $\{1,\dots,2e\}$ is the set of positive flags of the dessin, and $s_0,s_1,s_\infty$ are the permutations given by $\rho_0,\rho_1,\rho_2$. Let $n_0$, $n_1=e$ and $n_\infty$ be the numbers of cycles of $s_0,s_1,s_\infty$. The Riemann--Hurwitz formula gives
+\begin{equation}\label{eq:genus}
+2g_X-2=2e-n_0-n_1-n_\infty=e-n_0-n_\infty .
+\end{equation}
+
+\subsection*{Drawing the dessin}
+Conversely, let $s_0,s_1\in S_{2e}$ be permutations which generate a transitive subgroup, such that $s_1$ is a product of $e$ disjoint transpositions. The dessin is reconstructed as follows.
+\begin{enumerate}
+\item Write $s_\infty=(s_1s_0)^{-1}$ as a product of disjoint cycles, including those of length $1$. For each cycle $(i_1\,i_2\,\dots\,i_k)$ draw a $k$-gon, and label its sides $i_1,i_2,\dots,i_k$ in counterclockwise order. Orient each side counterclockwise.
+\item Glue the side $i$ to the side $s_1(i)$ in such a way that their orientations are \emph{opposite}, for all $i$.
+\end{enumerate}
+Each side is glued to exactly one other side, so the result is a compact surface without boundary. It is oriented, because the orientations of glued sides are opposite, and connected, because $\langle s_0,s_1\rangle$ is transitive. The images of the sides form a clean dessin on it. The side $i$ is the oriented edge which corresponds to the $i$-th positive flag, the polygons are the open cells, and the vertices correspond to the cycles of $s_0$. So this is the dessin which \cref{thm:groth} attaches to the permutations.
+
+\begin{exmp}[A dessin of genus $1$]\label{ex:torus}
+Let $e=2$, $s_0=(1\,2\,3\,4)$ and $s_1=(1\,3)(2\,4)$. Then $s_1s_0=(1\,4\,3\,2)$ and $s_\infty=(1\,2\,3\,4)$. So there are one vertex, two edges and one open cell, and \eqref{eq:genus} gives $g=1$. The dessin is a square whose opposite sides are glued, see \cref{fig:torus}. Its Belyi pair is
+\[
+E\colon y^2=x^3-x,\qquad\beta(x,y)=x^2 .
+\]
+Indeed, $\beta$ has degree $4$. It has a zero of order $4$ at $(0,0)$ and a pole of order $4$ at the point $O$ at infinity. Over $1$ lie the two points $(\pm1,0)$, each with ramification index $2$, as $x\mp1$ has a double zero there. By \cref{thm:RH} there is no further ramification, since $4\cdot(-2)+3+3+1+1=0$. The dessin has one vertex and one open cell, both of valency $4$. A clean dessin with these properties has $s_0$ a $4$-cycle, say $s_0=(1\,2\,3\,4)$. The other fixed-point-free involutions $(1\,2)(3\,4)$ and $(1\,4)(2\,3)$ lead to $3$ open cells and genus $0$. So $s_1=(1\,3)(2\,4)$.
+\end{exmp}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.1,
+ mid/.style n args={1}{postaction={decorate},decoration={markings,mark=at position 0.34 with {\arrow{#1}}}}]
+\fill[accent!7] (0,0) rectangle (1,1);
+\draw[dessin edge,mid={Stealth}] (0,0)--(1,0);
+\draw[dessin edge,mid={Stealth}] (0,1)--(1,1);
+\draw[dessin edge,mid={Stealth[] Stealth[]}] (0,0)--(0,1);
+\draw[dessin edge,mid={Stealth[] Stealth[]}] (1,0)--(1,1);
+\foreach \p in {(0,0),(1,0),(0,1),(1,1)} \node[bv] at \p {};
+\foreach \p in {(0.5,0),(0.5,1),(0,0.5),(1,0.5)} \node[wv] at \p {};
+\node[circle,draw,fill=white,inner sep=0pt,minimum size=4pt] at (0.5,0.5) {};
+\node[lab,below right] at (0.5,0.5) {$O$};
+\node[lab,below] at (0.5,-0.03) {$1$};\node[lab,right] at (1.03,0.5) {$2$};
+\node[lab,above] at (0.5,1.03) {$3$};\node[lab,left] at (-0.03,0.5) {$4$};
+\end{tikzpicture}
+\caption{The dessin of $\beta=x^2$ on $y^2=x^3-x$. Opposite sides are identified; the four corners are one vertex.}\label{fig:torus}
+\end{figure}
+
+\section{Clean Belyi functions of genus zero}
+
+A function $\beta$ of degree $2e$ on $\PP^1(\CC)$ has the form $\beta=A/C$ with coprime polynomials $A,C\in\CC[z]$ and $\max(\deg A,\deg C)=2e$. For a non-zero polynomial $P=c\prod_i(z-a_i)^{n_i}$ with distinct $a_i$ we denote by $\nu(P)$ the number of distinct roots and put
+\[
+\red P:=\prod_i(z-a_i)^{n_i-1},\qquad\deg\red P=\deg P-\nu(P).
+\]
+
+\begin{lem}\label{lem:clean}
+Let $e\geq1$, and let $A,C\in\CC[z]$ be coprime polynomials of different degrees, the larger of which is $2e$. Suppose that
+\begin{parts}
+\item $A-C=\kappa B^2$ with $\kappa\in\CC^\times$ and $B\in\CC[z]$, and
+\item $\nu(A)+\nu(C)=e+1$.
+\end{parts}
+Then $\beta=A/C$ is a clean Belyi function of degree $2e$. Moreover, the roots of $B$ are distinct, and
+\begin{equation}\label{eq:wronskian}
+A'C-AC'=\lambda\,\red A\,\red C\,B\qquad\text{for some }\lambda\in\CC^\times .
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $W=A'C-AC'$. As $\deg A\ne\deg C$, the leading terms do not cancel and $\deg W=\deg A+\deg C-1$. The polynomials $\red A$ and $\red C$ divide $W$. By (i),
+\begin{equation}\label{eq:W}
+W=(A-C)'C-(A-C)C'=\kappa B\,(2B'C-BC'),
+\end{equation}
+so $B$ divides $W$ too. A common root of two of the polynomials $A$, $B$, $C$ would be a root of all three by (i). So $\red A$, $\red C$ and $B$ are pairwise coprime, and $\red A\red CB$ divides $W$. Its degree is
+\[
+\deg A-\nu(A)+\deg C-\nu(C)+e=\deg A+\deg C-1=\deg W ,
+\]
+which proves \eqref{eq:wronskian}. Let $r$ be a root of $B$ of multiplicity $\mu$. As $C(r)\neq0$, \eqref{eq:W} shows that $W$ vanishes at $r$ to the order $2\mu-1$; by \eqref{eq:wronskian} the order is $\mu$. So $\mu=1$.
+
+We have $\beta'=W/C^2$. So a finite critical point of $\beta$ which is not a pole is a root of $\red A$ or of $B$, and the critical value is $0$ or $1$. As $\deg A\neq\deg C$, $\beta(\infty)\in\{0,\infty\}$. Hence $\beta$ is a Belyi function. The points over $1$ are the roots of $B$, and since these are simple roots, $\beta-1=\kappa B^2/C$ has zeros of order exactly $2$ there. So $\beta$ is clean.
+\end{proof}
+
+\begin{rmk}
+Condition (ii) is Euler's formula. Because $\deg A\neq\deg C$, the point $\infty$ is a vertex or the marked point of an open cell, and $\nu(A)+\nu(C)+1=v+f=e+2$ by \eqref{eq:euler}.
+\end{rmk}
+
+\section{From a dessin to its Belyi function}\label{sec:algo}
+
+Let $D$ be a clean dessin of genus $0$ with $e$ edges. The \emph{valency lists} of $D$ are $\mathcal V=(u_1,\dots,u_n)$ and $\mathcal C=(v_1,\dots,v_m)$, where $u_i$ is the number of vertices of valency $i$, $v_j$ is the number of open cells of valency $j$, and $n$, $m$ are the largest valencies which occur. By \cref{cor:count} and \eqref{eq:euler}
+\begin{equation}\label{eq:lists}
+\sum_i i\,u_i=\sum_j j\,v_j=2e,\qquad\sum_iu_i+\sum_jv_j=e+2 .
+\end{equation}
+
+We describe a system of polynomial equations which determines the Belyi functions of all clean dessins of genus $0$ with given valency lists. A Belyi function on $\PP^1(\CC)$ is determined by the dessin only up to the action of $\PSL_2(\CC)$, which is sharply $3$-transitive on $\PP^1(\CC)$. The first two steps serve to fix the coordinate, up to finitely many choices.
+
+\begin{constr}\label{constr:system}
+Let $\mathcal V$ and $\mathcal C$ be lists satisfying \eqref{eq:lists}.
+
+\emph{Step 1: the point at infinity.} Choose either an $i_0$ with $u_{i_0}>0$ or a $j_0$ with $v_{j_0}>0$. (To keep the degrees small, choose a class with few elements.) A vertex of valency $i_0$, respectively the marked point of an open cell of valency $j_0$, will be placed at $\infty$. Let $u_i'$ and $v_j'$ be the numbers of the remaining vertices and open cells, i.e.\ $u'_{i_0}=u_{i_0}-1$, respectively $v'_{j_0}=v_{j_0}-1$, and $u_i'=u_i$, $v_j'=v_j$ otherwise. Let
+\begin{align*}
+P_i(z)&=z^{u_i'}+c_{i,u_i'-1}z^{u_i'-1}+\dots+c_{i,0},\qquad 1\le i\le n,\\
+Q_j(z)&=z^{v_j'}+d_{j,v_j'-1}z^{v_j'-1}+\dots+d_{j,0},\qquad 1\le j\le m,
+\end{align*}
+be monic polynomials with indeterminate coefficients.
+
+\emph{Step 2: normalisation.} By \eqref{eq:lists} we have $\sum u_i'+\sum v_j'=e+1\ge2$. So one of the following cases occurs.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item One of the polynomials $P_i$, $Q_j$ has degree at least $2$. Choose one such polynomial and set its constant coefficient equal to $0$ and its coefficient of $z$ equal to $1$.
+\item All $P_i$, $Q_j$ have degree at most $1$, and at least two have degree $1$. Choose two of these and set them equal to $z$ and $z-1$.
+\end{enumerate}
+
+\emph{Step 3: the equations.} Put
+\[
+A(z)=\prod_{i=1}^nP_i(z)^i,\qquad C(z)=\prod_{j=1}^mQ_j(z)^j,\qquad B(z)=z^e+b_{e-1}z^{e-1}+\dots+b_0,
+\]
+with indeterminates $b_k$ and a further indeterminate $\gamma$. Let $S_{\mathcal V,\mathcal C}$ be the system of equations obtained by comparing the coefficients in
+\begin{equation}\label{eq:system}
+\begin{cases}
+A-\gamma\,C=B^2,& \text{if an open cell was placed at }\infty,\\
+C-\gamma A=B^2,& \text{if a vertex was placed at }\infty.
+\end{cases}
+\end{equation}
+In the first case $\deg A=2e$ and $\deg C=2e-j_0$, in the second case $\deg C=2e$ and $\deg A=2e-i_0$.
+
+A solution $s$ of $S_{\mathcal V,\mathcal C}$ is called \emph{non-degenerate} if $\gamma\neq0$ and the polynomial $\prod_iP_i\prod_jQ_j$ has distinct roots. To such a solution we attach the function
+\[
+\beta_s=\frac{A}{\gamma\,C}\quad\text{in the first case},\qquad\beta_s=\frac{\gamma A}{C}\quad\text{in the second case}.
+\]
+\end{constr}
+
+The system $S_{\mathcal V,\mathcal C}$ depends only on the valency lists and not on $D$. It has rational coefficients. Degenerate solutions often exist; they do not give Belyi functions with the prescribed valencies and must be discarded. This can be done algebraically by adding an indeterminate $w$ and the equation $w\,\gamma\operatorname{disc}\bigl(\prod_iP_i\prod_jQ_j\bigr)=1$.
+
+\begin{thm}\label{thm:algo}
+Let $\mathcal V$ and $\mathcal C$ be lists satisfying \eqref{eq:lists}.
+\begin{parts}
+\item For every non-degenerate solution $s$ of $S_{\mathcal V,\mathcal C}$ the function $\beta_s$ is a clean Belyi function, and its dessin has the valency lists $\mathcal V$ and $\mathcal C$.
+\item Every clean dessin of genus $0$ with valency lists $\mathcal V$ and $\mathcal C$ is the dessin of $\beta_s$ for some non-degenerate solution $s$.
+\item The system $S_{\mathcal V,\mathcal C}$ has only finitely many non-degenerate solutions. Their coordinates are algebraic numbers. In particular all functions $\beta_s$ are defined over $\Qbar$.
+\end{parts}
+\end{thm}
+\begin{proof}
+(i) Suppose that an open cell was placed at $\infty$; the other case is similar. As $s$ is non-degenerate, $A$ and $\gamma C$ are coprime, and $\nu(A)+\nu(\gamma C)=\sum u_i'+\sum v_j'=e+1$. By \cref{lem:clean}, applied to $A$ and $\gamma C$, $\beta_s$ is a clean Belyi function of degree $2e$. It has $u_i$ zeros of order $i$ and $v_j'$ finite poles of order $j$, and at $\infty$ it has a pole of order $\deg A-\deg C=j_0$. So its dessin has the valency lists $\mathcal V$ and $\mathcal C$.
+
+(ii) Let $D$ be such a dessin and $\beta$ its Belyi function on $\PP^1(\CC)$. We choose the coordinate so that $\infty$ is a vertex of valency $i_0$, respectively the marked point of an open cell of valency $j_0$. The zeros and poles of $\beta$ in $\CC$ then give monic polynomials $P_i$, $Q_j$ of the degrees prescribed in Step 1, and $\prod P_i\prod Q_j$ has distinct roots. We may still replace $z$ by $az+b$ with $a\neq0$. In case (b) of Step 2 we can move the two chosen points to $0$ and $1$. In case (a) let $P$ be the chosen polynomial, $\deg P=u\ge2$. We move one root of $P$ to $0$; let $r_2,\dots,r_u$ be the others. The coefficient of $z$ in $P$ is $(-1)^{u-1}r_2\cdots r_u\neq0$. The substitution which multiplies all roots by $a$ multiplies it by $a^{u-1}$, so it becomes $1$ for a suitable $a$.
+
+Now consider the first case of Step 3. We have $\beta=A/(\gamma C)$ for a unique constant $\gamma\neq0$. Since $\beta$ is clean, all zeros of $\beta-1=(A-\gamma C)/(\gamma C)$ have order $2$, and they lie in $\CC$. So the polynomial $A-\gamma C$, which is monic of degree $2e$, is the square of a monic polynomial $B$. This gives a non-degenerate solution $s$ with $\beta_s=\beta$. The second case is similar.
+
+(iii) By \cref{thm:finite} there are only finitely many isomorphism classes of clean Belyi functions of degree $2e$. Fix a function $\beta$ in one of them. If $\beta_s\cong\beta$, then $\beta_s=\beta\circ\varphi$ with $\varphi\in\PSL_2(\CC)$. The map $\varphi$ sends $\infty$ to a zero or pole of $\beta$, for which there are finitely many possibilities. In case (b) the same holds for the images of $0$ and $1$, so there are finitely many $\varphi$. In case (a) the image of $0$ is a zero or pole, and for given images of $\infty$ and $0$ the map $\varphi$ is determined up to $z\mapsto az$, where $a^{u-1}$ is fixed by the normalisation. So there are finitely many functions $\beta_s$. The solution $s$ is determined by $\beta_s$: the $P_i$ and $Q_j$ are monic with prescribed roots, so they and $\gamma$ are determined, and $B$ is the monic square root in \eqref{eq:system}.
+
+The system $S_{\mathcal V,\mathcal C}$ and the condition of non-degeneracy have rational coefficients, so $\Aut(\CC/\QQ)$ permutes the finitely many non-degenerate solutions. So each coordinate of a solution has a finite orbit under $\Aut(\CC/\QQ)$, and by \cref{prop:galois}, parts (4) and (1), it is algebraic over $\QQ$.
+\end{proof}
+
+To find the Belyi function of a given dessin $D$ one solves the system $S_{\mathcal V,\mathcal C}$, for instance with Gr\"obner bases, discards the degenerate solutions, and determines which of the remaining functions belongs to $D$ by computing their permutations as in \cref{sec:fwd}. Part (iii) gives a second proof, independent of \cref{thm:defined}, that Belyi functions of genus $0$ are defined over $\Qbar$. In practice the systems quickly become large; for many examples see \cite{SchnepsArt}.
+
+\begin{exmp}\label{ex:balloon}
+We compute the Belyi function of the dessin which consists of a loop and one further edge, attached to the vertex of the loop from outside (\cref{fig:balloon}). It has $e=2$ edges, two vertices of valencies $3$ and $1$, and two open cells of valencies $1$ and $3$. So $u_1=u_3=1$ and $v_1=v_3=1$.
+
+\emph{Step 1.} We place the open cell of valency $3$ at $\infty$. \emph{Step 2.} The polynomials $P_1,P_3,Q_1$ have degree $1$, so we are in case (b), and we set $P_3=z$, $P_1=z-1$. \emph{Step 3.} With $Q_1=z-d$ and $B=z^2+b_1z+b_0$ the equation is
+\[
+z^3(z-1)-\gamma(z-d)=(z^2+b_1z+b_0)^2 .
+\]
+Comparing coefficients we get
+\[
+2b_1=-1,\qquad b_1^2+2b_0=0,\qquad 2b_0b_1=-\gamma,\qquad b_0^2=\gamma d,
+\]
+and hence $b_1=-\frac12$, $b_0=-\frac18$, $\gamma=-\frac18$, $d=-\frac18$. There is a unique solution, and it is non-degenerate:
+\[
+\beta(z)=\frac{z^3(z-1)}{-\frac18\bigl(z+\frac18\bigr)}=-\frac{64\,z^3(z-1)}{8z+1},\qquad
+\beta(z)-1=-\frac{(8z^2-4z-1)^2}{8z+1}.
+\]
+The points over $1$ are $b_\pm=\frac{1\pm\sqrt3}{4}$. As the solution is unique, this is the only clean dessin with these valency lists, and it is defined over $\QQ$.
+
+The permutations of this dessin are $s_0=(1\,2\,3)$, $s_1=(1\,2)(3\,4)$, with a suitable numbering of the oriented edges. Then $s_1s_0=(2\,4\,3)$ and $s_\infty=(2\,3\,4)$ has cycles of lengths $1$ and $3$, in accordance with the valencies of the open cells, and \eqref{eq:genus} gives $2g-2=2-2-2=-2$, so $g=0$.
+\end{exmp}
+
+\begin{figure}[ht]
+\centering
+\input{figures/balloon}
+\caption{The dessin of $\beta=-64z^3(z-1)/(8z+1)$, computed numerically. The cross marks the pole at $-\frac18$; the white points are $b_\pm=(1\pm\sqrt3)/4$.}\label{fig:balloon}
+\end{figure}

@@ -1,0 +1,149 @@
+\chapter{Preliminaries}\label{ch:prelim}
+
+This chapter collects the definitions and results used in the thesis. Throughout, $C$ denotes an algebraically closed field of characteristic $0$; from \cref{sec:finiteness} onwards it will be the field $\CC$.
+
+\section{Varieties and fields of definition}\label{sec:defs}
+
+\begin{defn}\leavevmode
+\begin{enumerate}
+\item A \emph{variety} over a field $K$ is a geometrically integral separated scheme $X$ together with a morphism $X\to\Spec(K)$ of finite type.
+\item A \emph{curve} over $K$ is a smooth projective variety of dimension $1$ over $K$.
+\item Let $X/C$ be a variety and $\sigma\in\Aut(C)$. The \emph{conjugate} $X^\sigma/C$ is the base change of $X$ along $\Spec(\sigma)\colon\Spec(C)\to\Spec(C)$. Concretely, if $X$ is given by polynomials with coefficients in $C$, then $X^\sigma$ is obtained by applying $\sigma$ to all coefficients. A morphism $t\colon X\to Y$ gives a morphism $t^\sigma\colon X^\sigma\to Y^\sigma$.
+\item Let $K$ be a subfield of $C$. The variety $X/C$ is \emph{defined over $K$} if there is a variety $X_K/K$ such that $X_K\times_K C\cong X$ over $C$. A morphism $t\colon X\to Y$ is \emph{defined over $K$} if it is obtained by base change from a morphism $X_K\to Y_K$ of varieties over $K$.
+\item The \emph{moduli field} of $X/C$ is the fixed field $M(X):=C^{U(X)}$ of the subgroup
+\[
+U(X):=\{\sigma\in\Aut(C) : X^\sigma\cong X\text{ over }C\}\subseteq\Aut(C).
+\]
+\item A subgroup $U$ of $\Aut(C)$ is \emph{closed} if $U=\Aut(C/K)$ for some subfield $K$ of $C$.
+\end{enumerate}
+\end{defn}
+
+If $X$ is defined over $K$, then $\Aut(C/K)\subseteq U(X)$, so by \cref{prop:galois}(1) below $M(X)\subseteq K$: the moduli field is contained in every field of definition.
+
+\section{Galois theory of \texorpdfstring{$\Aut(C)$}{Aut(C)}}
+
+\begin{prop}\label{prop:galois}\leavevmode
+\begin{enumerate}
+\item For every subfield $K$ of $C$ we have $C^{\Aut(C/K)}=K$.
+\item The maps $K\mapsto\Aut(C/K)$ and $U\mapsto C^U$ are mutually inverse bijections between the subfields of $C$ and the closed subgroups of $\Aut(C)$. In particular $U=\Aut(C/C^U)$ for every closed subgroup $U$.
+\item Let $U$ be a subgroup of $\Aut(C)$, and suppose that there is a finite extension $K/C^U$ inside $C$ with $\Aut(C/K)\subseteq U$. Then $U$ is closed.
+\item Let $U$ be a subgroup of $\Aut(C)$ and $V\subseteq U$ a subgroup of finite index. Then $C^V/C^U$ is a finite extension and $[C^V:C^U]\le[U:V]$. If $V$ is closed, equality holds.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) Let $x\in C\sm K$. If $x$ is algebraic over $K$, let $x'\neq x$ be another root of its minimal polynomial; such a root exists since the characteristic is $0$. If $x$ is transcendental over $K$, put $x'=x+1$. In both cases there is an isomorphism $K(x)\to K(x')$ over $K$ sending $x$ to $x'$. As $C$ is algebraically closed and has the same transcendence degree over $K(x)$ as over $K(x')$, this isomorphism extends to an automorphism of $C$. So $x$ is not fixed by $\Aut(C/K)$.
+
+(2) This follows from (1) and the definition of closed subgroups.
+
+(3) Put $F=C^U$. We may enlarge $K$ and assume that $K/F$ is a finite Galois extension. Every element of $U$ fixes $F$, hence maps $K$ to itself. The image of $U$ in $\Gal(K/F)$ has fixed field $K\cap C^U=F$, so it is all of $\Gal(K/F)$. The kernel of the restriction map $\Aut(C/F)\to\Gal(K/F)$ is $\Aut(C/K)$, which is contained in $U$. Hence $U=\Aut(C/F)$.
+
+(4) Let $x\in C^V$. The orbit $Ux$ has at most $[U:V]$ elements, and the polynomial $\prod_{y\in Ux}(T-y)$ has coefficients in $C^U$. So every element of $C^V$ is algebraic of degree at most $[U:V]$ over $C^U$. By the theorem of the primitive element, $[C^V:C^U]\le[U:V]$. Now let $V$ be closed, so $V=\Aut(C/C^V)$. If $u,u'\in U$ have the same restriction to $C^V$, then $u^{-1}u'\in V$. Hence $[U:V]$ is at most the number of embeddings of $C^V$ into $C$ over $C^U$, which is $[C^V:C^U]$.
+\end{proof}
+
+\section{Compact Riemann surfaces}\label{sec:rs}
+
+We use the following standard results; see \cite{miranda,Nar}. We denote the genus of a compact Riemann surface $X$ by $g_X$, and the ramification index of a map at a point $P$ by $e_P$.
+
+\begin{thm}[Riemann--Hurwitz]\label{thm:RH}
+Let $f\colon X\to Y$ be a non-constant holomorphic map of degree $d$ between compact Riemann surfaces. Then
+\[
+2g_X-2=d\,(2g_Y-2)+\sum_{P\in X}(e_P-1).
+\]
+\end{thm}
+
+\begin{cor}\label{cor:RHgroup}
+Let $G$ be a finite group acting holomorphically and effectively on a compact Riemann surface $X$. Then $Y=X/G$ is a compact Riemann surface and $\pi\colon X\to Y$ is holomorphic of degree $|G|$. Let $y_1,\dots,y_k$ be the branch points, and suppose that $\pi$ has multiplicity $r_i$ at each of the $|G|/r_i$ points above $y_i$. Then
+\[
+2g_X-2=|G|\Bigl(2g_Y-2+\sum_{i=1}^{k}\bigl(1-\tfrac1{r_i}\bigr)\Bigr).
+\]
+\end{cor}
+
+\begin{thm}[Riemann--Roch]\label{thm:RR}
+Let $D$ be a divisor and $K_X$ a canonical divisor on a compact Riemann surface $X$, and let $\ell(D)$ be the dimension of $L(D)=\{f:\operatorname{div}(f)+D\ge0\}\cup\{0\}$. Then
+\[
+\ell(D)-\ell(K_X-D)=\deg D+1-g_X .
+\]
+In particular $\ell(D)\ge\deg D+1-g_X$.
+\end{thm}
+
+The same statements hold for curves over $C$.
+
+\begin{thm}[Riemann existence theorem]\label{thm:RET}
+Let $S\subset\PP^1(\CC)$ be finite and $b\in\PP^1(\CC)\sm S$. Every finite connected unramified covering of $\PP^1(\CC)\sm S$ extends uniquely to a holomorphic map $X\to\PP^1(\CC)$ from a compact Riemann surface, and $X$ is a smooth projective algebraic curve. This gives bijections between
+\begin{parts}
+\item isomorphism classes of pairs $(X,t)$, where $X/\CC$ is a curve and $t\colon X\to\PP^1_\CC$ is a finite morphism with critical values in $S$;
+\item conjugacy classes of subgroups of finite index in $\pi_1(\PP^1(\CC)\sm S,b)$.
+\end{parts}
+The degree of $t$ is the index of the subgroup.
+\end{thm}
+
+Here $(X,t)$ and $(X',t')$ are isomorphic if there is an isomorphism $f\colon X\to X'$ with $t'\circ f=t$.
+
+\section{Triangle groups}\label{sec:triangle}
+
+\begin{defn}
+For integers $p,q,r\ge1$ the \emph{triangle group} $\Delta(p,q,r)$ is given by the presentation
+\[
+\Delta(p,q,r)=\langle a,b\mid a^p=b^q=(ab)^r=1\rangle .
+\]
+\end{defn}
+
+Up to isomorphism $\Delta(p,q,r)$ does not depend on the order of $p,q,r$. We first check that the orders are not smaller than they appear.
+
+\begin{lem}\label{lem:orders}
+If $p,q,r\ge2$, the elements $a$, $b$ and $ab$ of $\Delta(p,q,r)$ have orders exactly $p$, $q$ and $r$.
+\end{lem}
+\begin{proof}
+Put $x=2\cos(\pi/p)$, $y=2\cos(\pi/q)$, $\zeta=e^{\pi i/r}$ and
+\[
+A=\begin{pmatrix}x&-1\\1&0\end{pmatrix},\qquad
+B=\begin{pmatrix}0&\zeta\\-\zeta^{-1}&y\end{pmatrix}.
+\]
+These matrices lie in $\SL_2(\CC)$, and $\tr A=2\cos(\pi/p)$, $\tr B=2\cos(\pi/q)$, $\tr AB=\zeta+\zeta^{-1}=2\cos(\pi/r)$. An element of $\SL_2(\CC)$ with trace $2\cos(\pi/m)$, $m\ge2$, has the distinct eigenvalues $e^{\pm\pi i/m}$, so it is diagonalisable and its image in $\PSL_2(\CC)$ has order exactly $m$. Therefore $a\mapsto A$, $b\mapsto B$ defines a homomorphism $\Delta(p,q,r)\to\PSL_2(\CC)$ under which the images of $a,b,ab$ have orders $p,q,r$.
+\end{proof}
+
+\begin{lem}\label{lem:kernel}
+Let $p,q,r\ge2$, and let $\varphi\colon\Delta(p,q,r)\to G$ be a surjection onto a finite group such that $\varphi(a),\varphi(b),\varphi(ab)$ have orders exactly $p,q,r$. Then there is a compact Riemann surface $X$ with an action of $G$ such that $\ker\varphi\cong\pi_1(X)$ and
+\begin{equation}\label{eq:triangleRH}
+2g_X-2=|G|\Bigl(1-\frac1p-\frac1q-\frac1r\Bigr).
+\end{equation}
+\end{lem}
+\begin{proof}
+The group $\pi_1(\Pthree)$ is free on two generators $l_0,l_1$, represented by simple loops around $0$ and $1$ such that $l_0l_1$ is represented by a simple loop around $\infty$ up to orientation. Let $N$ be the kernel of the composite homomorphism $\pi_1(\Pthree)\to\Delta(p,q,r)\to G$, $l_0\mapsto\varphi(a)$, $l_1\mapsto\varphi(b)$. By \cref{thm:RET} it corresponds to a Galois covering $X\to\PP^1(\CC)$ with group $G$ and ramification indices $p,q,r$ over $0,1,\infty$, and \cref{cor:RHgroup} gives \eqref{eq:triangleRH}.
+
+Let $X^\circ\subset X$ be the preimage of $\Pthree$, so $N=\pi_1(X^\circ)$. The conjugates of $l_0^p$, $l_1^q$ and $(l_0l_1)^r$ are precisely the classes of simple loops around the points of $X\sm X^\circ$, since the ramification indices are $p,q,r$. Filling in these points divides $N$ by the normal subgroup $R$ which the loops generate. Hence $\pi_1(X)\cong N/R=\ker\varphi$.
+\end{proof}
+
+\begin{thm}\label{thm:triangle}
+The group $\Delta(p,q,r)$ is finite if and only if $\frac1p+\frac1q+\frac1r>1$. Up to the order of $p,q,r$, the finite triangle groups are those in \cref{tab:triangle}.
+\end{thm}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+$(p,q,r)$ & $\Delta(p,q,r)$ & order\\ \midrule
+$(1,q,r)$ & cyclic & $\gcd(q,r)$\\
+$(2,2,n)$, $n\ge2$ & dihedral & $2n$\\
+$(2,3,3)$ & alternating group $A_4$ (tetrahedral) & $12$\\
+$(2,3,4)$ & symmetric group $S_4$ (octahedral) & $24$\\
+$(2,3,5)$ & alternating group $A_5$ (icosahedral) & $60$\\ \bottomrule
+\end{tabular}
+\caption{The finite triangle groups.}\label{tab:triangle}
+\end{table}
+\begin{proof}
+If one of the numbers is $1$, say $p=1$, then $\frac1p+\frac1q+\frac1r>1$, and $\Delta(1,q,r)=\langle b\mid b^q=b^r=1\rangle$ is cyclic of order $\gcd(q,r)$. So let $p,q,r\ge2$.
+
+Suppose that $G=\Delta(p,q,r)$ is finite. By \cref{lem:orders} we can apply \cref{lem:kernel} to the identity map and obtain a compact Riemann surface $X$ with $\pi_1(X)=1$. So $g_X=0$, and \eqref{eq:triangleRH} becomes
+\[
+\frac1p+\frac1q+\frac1r=1+\frac2{|G|}>1 .
+\]
+
+Conversely, let $\frac1p+\frac1q+\frac1r>1$ with $2\le p\le q\le r$. Then $p=2$, since otherwise the sum is at most $1$. Now $\frac1q+\frac1r>\frac12$ forces $q\le3$; if $q=2$ then $r$ is arbitrary, and if $q=3$ then $r\in\{3,4,5\}$. In each case there is a finite group $G$ generated by elements $a,b$ such that $a,b,ab$ have orders $p,q,r$:
+\begin{itemize}
+\item $(2,2,n)$: two reflections in the dihedral group of order $2n$ whose product is a rotation of order $n$ (for $n=2$, two generators of $\ZZ/2\times\ZZ/2$);
+\item $(2,3,3)$: $a=(1\,2)(3\,4)$, $b=(1\,2\,3)$ in $A_4$;
+\item $(2,3,4)$: $a=(1\,2)$, $b=(2\,3\,4)$ in $S_4$;
+\item $(2,3,5)$: $a=(1\,2)(3\,4)$, $b=(1\,3\,5)$ in $A_5$.
+\end{itemize}
+Let $X$ be the surface which \cref{lem:kernel} attaches to $\varphi\colon\Delta(p,q,r)\to G$. The right-hand side of \eqref{eq:triangleRH} is negative, so $g_X=0$ and $\ker\varphi\cong\pi_1(X)=1$. Hence $\Delta(p,q,r)\cong G$ is finite.
+\end{proof}
